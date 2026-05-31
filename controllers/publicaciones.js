@@ -1,4 +1,4 @@
-import { saveOnePublicacion } from "../models/publicaciones.js";
+import { saveOnePublicacion,getAllPublicaciones } from "../models/publicaciones.js";
 
 export function getNuevaPublicacion(req, res) {
 
@@ -20,5 +20,14 @@ export async function postNuevaPublicacion(req, res) {
     await saveOnePublicacion(nuevaPublicacion);
 
     res.send("Publicación creada");
+
+}
+export async function getPublicaciones(req, res) {
+
+    const publicaciones = await getAllPublicaciones();
+
+    res.render("publicaciones/lista", {
+        publicaciones
+    });
 
 }

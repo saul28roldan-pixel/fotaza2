@@ -18,3 +18,11 @@ export async function saveOnePublicacion(publicacion) {
         ]
     );
 }
+export async function getAllPublicaciones() {
+
+    const resultado = await pool.query(
+        "SELECT * FROM publicaciones"
+    );
+
+    return resultado.rows;
+}
