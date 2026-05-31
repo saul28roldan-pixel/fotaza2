@@ -28,3 +28,12 @@ export async function saveOneUsuario(usuario) {
         ]
     );
 }
+export async function getUsuarioByEmail(email) {
+
+    const resultado = await pool.query(
+        "SELECT * FROM usuarios WHERE email = $1",
+        [email]
+    );
+
+    return resultado.rows[0];
+}

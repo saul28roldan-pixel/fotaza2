@@ -1,11 +1,15 @@
-import { saveOneUsuario } from "../models/usuario.js";
+import { saveOneUsuario,getUsuarioByEmail } from "../models/usuario.js";
 
 export function getRegistro(req, res) {
 
     res.render("usuario/registro");
 
 }
+export function getLogin(req, res) {
 
+    res.render("usuario/login");
+
+}
 export async function postRegistro(req, res) {
 
     const nuevoUsuario = {
@@ -20,5 +24,29 @@ export async function postRegistro(req, res) {
     await saveOneUsuario(nuevoUsuario);
 
     res.send("Usuario registrado");
+
+}
+export async function postLogin(req, res) {
+
+    const email = req.body.email;
+    const contrasena = req.body.contrasena;
+
+    const usuario = await getUsuarioByEmail(email);
+
+    if (!usuario) {
+
+        return res.send("Usuario no encontrado");
+
+    }
+
+    if (usuario.contrasena !== contrasena) {
+
+        return res.send("Contraseña incorrecta");
+
+    }
+
+   req.session.usuario = usuario;
+
+res.redirect("/");
 
 }
