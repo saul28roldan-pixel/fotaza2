@@ -1,9 +1,23 @@
-h1 Publicaciones
+h1 Mis publicaciones
 
-each publicacion in publicaciones
+a(href="/publicaciones/nueva")
+    button Crear nueva publicación
 
-    h3= publicacion.titulo
+hr
 
-    p= publicacion.descripcion
-    p Autor: #{publicacion.nombre} #{publicacion.apellido}
-    hr
+if publicaciones.length > 0
+
+    each publicacion in publicaciones
+
+        h3= publicacion.titulo
+
+        p= publicacion.descripcion
+
+        a(href=`/publicaciones/${publicacion.id}`)
+            button Ver
+
+        hr
+
+else
+
+    p Todavía no creaste publicaciones.

@@ -29,23 +29,21 @@ app.use(
         saveUninitialized: false
     })
 );
+
 app.use(publicacionesRouter);
 app.use(usuariosRouter);
 app.use(comentariosRouter);
 app.use(seguidoresRouter);
 app.use(imagenesRouter);
+
 app.get("/", (req, res) => {
 
-    if (!req.session.usuario) {
-        return res.send("No hay usuario logueado");
+    if (req.session.usuario) {
+        return res.redirect("/publicaciones");
     }
 
-    res.send(
-        `Bienvenido ${req.session.usuario.nombre}`
-    );
-
+    res.render("inicio");
 });
-
 
 
 

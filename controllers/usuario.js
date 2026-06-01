@@ -46,7 +46,6 @@ export async function postLogin(req, res) {
     }
 
    req.session.usuario = usuario;
-
-res.redirect("/publicaciones/nueva");
+res.redirect("/publicaciones");
 
 }

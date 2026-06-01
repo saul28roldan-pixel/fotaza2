@@ -1,7 +1,7 @@
 import {
     saveOnePublicacion,
-    getAllPublicaciones,
-    getPublicacionById
+    getPublicacionById,
+    getPublicacionesByUsuario
 } from "../models/publicaciones.js";
 
 import {
@@ -29,7 +29,14 @@ export async function postNuevaPublicacion(req, res) {
 
 export async function getPublicaciones(req, res) {
 
-    const publicaciones = await getAllPublicaciones();
+    if (!req.session.usuario) {
+        return res.redirect("/login");
+    }
+
+    const publicaciones =
+        await getPublicacionesByUsuario(
+            req.session.usuario.id
+        );
 
     res.render("publicaciones/lista", {
         publicaciones
@@ -47,8 +54,8 @@ export async function getPublicacion(req, res) {
     );
 
     res.render("publicaciones/detalle", {
-    publicacion,
-    imagenes,
-    usuarioLogueado: req.session.usuario
-});
+        publicacion,
+        imagenes,
+        usuarioLogueado: req.session.usuario
+    });
 }
