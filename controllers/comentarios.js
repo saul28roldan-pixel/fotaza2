@@ -1,24 +1,14 @@
-import {
-    saveComentario,
-    getComentariosByImagen
-} from "../models/comentarios.js";
+import { saveComentario } from "../models/comentarios.js";
 
-// crear comentario
 export async function postComentario(req, res) {
 
-    const imagenid = req.params.id;
+    const comentario = {
+        texto: req.body.texto,
+        usuarioid: req.session.usuario.id,
+        imagenid: req.params.id
+    };
 
-    const usuarioid = req.session.usuario.id;
+    await saveComentario(comentario);
 
-    const texto = req.body.texto;
-
-    // guardar en DB
-    await saveComentario({
-        texto,
-        usuarioid,
-        imagenid
-    });
-
-    // volver a la publicación
-    res.redirect(`/publicaciones/${imagenid}`);
+    res.redirect("back");
 }

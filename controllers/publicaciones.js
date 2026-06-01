@@ -7,6 +7,8 @@ import {
 import {
     getImagenesByPublicacion
 } from "../models/imagenes.js";
+import { getComentariosByImagen } from "../models/comentarios.js";
+
 
 export function getNuevaPublicacion(req, res) {
     res.render("publicaciones/nueva");
@@ -52,6 +54,11 @@ export async function getPublicacion(req, res) {
     const imagenes = await getImagenesByPublicacion(
         req.params.id
     );
+
+    for (const imagen of imagenes) {
+        imagen.comentarios =
+            await getComentariosByImagen(imagen.id);
+    }
 
     res.render("publicaciones/detalle", {
         publicacion,
