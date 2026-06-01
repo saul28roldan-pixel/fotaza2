@@ -47,7 +47,18 @@ app.get("/", (req, res) => {
 
 
 
+app.get("/logout", (req, res) => {
 
+    req.session.destroy((error) => {
+
+        if (error) {
+            return res.send("Error al cerrar sesión");
+        }
+
+        res.redirect("/");
+    });
+
+});
 
 
 

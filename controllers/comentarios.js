@@ -1,6 +1,11 @@
+
 import { saveComentario } from "../models/comentarios.js";
 
 export async function postComentario(req, res) {
+
+    if (!req.session.usuario) {
+        return res.send("No hay usuario logueado");
+    }
 
     const comentario = {
         texto: req.body.texto,
@@ -10,5 +15,5 @@ export async function postComentario(req, res) {
 
     await saveComentario(comentario);
 
-    res.redirect("back");
+    res.redirect("/publicaciones");
 }

@@ -1,0 +1,19 @@
+h1 Mis publicaciones
+a(href="/logout")
+    button Cerrar sesión
+a(href="/publicaciones")
+    button Volver al inicio
+
+a(href="/publicaciones/nueva")
+    button Nueva publicación
+
+hr
+
+each publicacion in publicaciones
+
+    h3= publicacion.titulo
+
+    p= publicacion.descripcion
+
+    a(href=`/publicaciones/${publicacion.id}`)
+        button Ver

@@ -1,23 +1,19 @@
-h1 Mis publicaciones
+h1 Publicaciones de la comunidad
+a(href="/logout")
+    button Cerrar sesión
+a(href="/mis-publicaciones")
+    button Mis publicaciones
 
 a(href="/publicaciones/nueva")
-    button Crear nueva publicación
+    button Nueva publicación
 
 hr
 
-if publicaciones.length > 0
+each publicacion in publicaciones
 
-    each publicacion in publicaciones
+    h3= publicacion.titulo
 
-        h3= publicacion.titulo
+    p Autor: #{publicacion.nombre} #{publicacion.apellido}
 
-        p= publicacion.descripcion
-
-        a(href=`/publicaciones/${publicacion.id}`)
-            button Ver
-
-        hr
-
-else
-
-    p Todavía no creaste publicaciones.
+    a(href=`/publicaciones/${publicacion.id}`)
+        button Ver
