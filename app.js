@@ -3,6 +3,13 @@ import dotenv from "dotenv";
 import session from "express-session";
 import usuariosRouter from "./routes/usuario.js";
 import publicacionesRouter from "./routes/publicaciones.js";
+import seguidoresRouter from "./routes/seguidores.js";
+import imagenesRouter from "./routes/imagenes.js";
+
+
+
+import comentariosRouter from "./routes/comentarios.js";
+
 dotenv.config();
 
 const app = express();
@@ -24,6 +31,9 @@ app.use(
 );
 app.use(publicacionesRouter);
 app.use(usuariosRouter);
+app.use(comentariosRouter);
+app.use(seguidoresRouter);
+app.use(imagenesRouter);
 app.get("/", (req, res) => {
 
     if (!req.session.usuario) {

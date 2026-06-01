@@ -1,0 +1,51 @@
+h1= publicacion.titulo
+
+p= publicacion.descripcion
+
+p Autor: #{publicacion.nombre} #{publicacion.apellido}
+
+hr
+
+h2 Imágenes
+
+if imagenes && imagenes.length > 0
+
+    each imagen in imagenes
+
+        p Ruta: #{imagen.ruta}
+
+else
+
+    p Esta publicación todavía no tiene imágenes.
+
+hr
+
+
+if usuarioLogueado && usuarioLogueado.id == publicacion.usuarioid
+
+    h2 Agregar imagen
+
+    form(action=`/publicaciones/${publicacion.id}/imagenes` method="POST")
+
+        label Ruta de la imagen
+
+        br
+
+        input(type="text" name="ruta" required)
+
+        br
+        br
+
+        button(type="submit") Agregar imagen
+           
+
+hr
+
+
+if usuarioLogueado && usuarioLogueado.id != publicacion.usuarioid
+
+    form(action=`/usuarios/${publicacion.usuarioid}/seguir` method="POST")
+
+        button(type="submit") Seguir usuario
+            
+           

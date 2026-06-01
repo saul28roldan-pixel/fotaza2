@@ -1,27 +1,32 @@
-import { saveOnePublicacion,getAllPublicaciones } from "../models/publicaciones.js";
+import {
+    saveOnePublicacion,
+    getAllPublicaciones,
+    getPublicacionById
+} from "../models/publicaciones.js";
+
+import {
+    getImagenesByPublicacion
+} from "../models/imagenes.js";
 
 export function getNuevaPublicacion(req, res) {
-
     res.render("publicaciones/nueva");
-
 }
 
 export async function postNuevaPublicacion(req, res) {
 
     const nuevaPublicacion = {
-
         titulo: req.body.titulo,
         descripcion: req.body.descripcion,
-
         usuarioid: req.session.usuario.id
-
     };
 
-    await saveOnePublicacion(nuevaPublicacion);
+    const publicacion = await saveOnePublicacion(
+        nuevaPublicacion
+    );
 
-    res.send("Publicación creada");
-
+    res.redirect(`/publicaciones/${publicacion.id}`);
 }
+
 export async function getPublicaciones(req, res) {
 
     const publicaciones = await getAllPublicaciones();
@@ -29,5 +34,21 @@ export async function getPublicaciones(req, res) {
     res.render("publicaciones/lista", {
         publicaciones
     });
+}
 
+export async function getPublicacion(req, res) {
+
+    const publicacion = await getPublicacionById(
+        req.params.id
+    );
+
+    const imagenes = await getImagenesByPublicacion(
+        req.params.id
+    );
+
+    res.render("publicaciones/detalle", {
+    publicacion,
+    imagenes,
+    usuarioLogueado: req.session.usuario
+});
 }

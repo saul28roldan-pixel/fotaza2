@@ -7,9 +7,10 @@ export async function saveOnePublicacion(publicacion) {
         (titulo, descripcion, usuarioid)
         VALUES
         ($1, $2, $3)
+        RETURNING id
     `;
 
-    await pool.query(
+    const resultado = await pool.query(
         consulta,
         [
             publicacion.titulo,
@@ -17,12 +18,42 @@ export async function saveOnePublicacion(publicacion) {
             publicacion.usuarioid
         ]
     );
+
+    return resultado.rows[0];
 }
 export async function getAllPublicaciones() {
 
-    const resultado = await pool.query(
-        "SELECT * FROM publicaciones"
-    );
+    const consulta = `
+        SELECT
+            p.*,
+            u.nombre,
+            u.apellido
+        FROM publicaciones p
+        INNER JOIN usuarios u
+        ON p.usuarioid = u.id
+    `;
+
+    const resultado = await pool.query(consulta);
 
     return resultado.rows;
+}
+export async function getPublicacionById(id) {
+
+    const consulta = `
+        SELECT
+            p.*,
+            u.nombre,
+            u.apellido
+        FROM publicaciones p
+        INNER JOIN usuarios u
+        ON p.usuarioid = u.id
+        WHERE p.id = $1
+    `;
+
+    const resultado = await pool.query(
+        consulta,
+        [id]
+    );
+
+    return resultado.rows[0];
 }

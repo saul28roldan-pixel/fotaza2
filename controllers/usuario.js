@@ -23,7 +23,7 @@ export async function postRegistro(req, res) {
 
     await saveOneUsuario(nuevoUsuario);
 
-    res.send("Usuario registrado");
+   res.redirect("/login");
 
 }
 export async function postLogin(req, res) {
@@ -47,6 +47,6 @@ export async function postLogin(req, res) {
 
    req.session.usuario = usuario;
 
-res.redirect("/");
+res.redirect("/publicaciones/nueva");
 
 }
