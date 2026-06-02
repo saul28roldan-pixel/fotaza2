@@ -50,9 +50,7 @@ export async function getPublicaciones(req, res) {
 
 export async function getMisPublicaciones(req, res) {
 
-    console.log("MIS PUBLICACIONES");
-    console.log(req.session);
-    console.log(req.session.usuario);
+  
 
     if (!req.session.usuario) {
         return res.redirect("/login");

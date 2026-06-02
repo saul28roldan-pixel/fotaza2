@@ -1,8 +1,14 @@
 import express from "express";
-import { postSeguir } from "../controllers/seguidores.js";
+
+import {
+    postSeguirUsuario
+} from "../controllers/seguidores.js";
 
 const router = express.Router();
 
-router.post("/usuarios/:id/seguir", postSeguir);
+router.post(
+    "/usuarios/:id/seguir",
+    postSeguirUsuario
+);
 
 export default router;

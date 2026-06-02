@@ -1,19 +1,45 @@
-import { seguir, yaSigue } from "../models/seguidores.js";
+import {
+    seguirUsuario,
+    existeSeguimiento
+} from "../models/seguidores.js";
 
-export async function postSeguir(req, res) {
+export async function postSeguirUsuario(
+    req,
+    res
+) {
 
-    const seguidorId = req.session.usuario.id;
-    const seguidoId = req.params.id;
+    const seguidorid =
+        req.session.usuario.id;
 
-    if (seguidorId == seguidoId) {
-        return res.send("No te podés seguir a vos mismo");
+    const seguidoid =
+        req.params.id;
+
+    if (seguidorid == seguidoid) {
+
+        return res.send(
+            "No podés seguirte a vos mismo"
+        );
+
     }
 
-    const existe = await yaSigue(seguidorId, seguidoId);
+    const yaExiste =
+        await existeSeguimiento(
+            seguidorid,
+            seguidoid
+        );
 
-    if (!existe) {
-        await seguir(seguidorId, seguidoId);
+    if (yaExiste) {
+
+        return res.send(
+            "Ya seguís a este usuario"
+        );
+
     }
 
-    res.redirect(`/usuarios/${seguidoId}`);
+    await seguirUsuario(
+        seguidorid,
+        seguidoid
+    );
+
+    res.redirect("/publicaciones");
 }

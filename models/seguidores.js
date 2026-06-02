@@ -1,22 +1,39 @@
 import pool from "../db/conexion.js";
 
-export async function seguir(seguidorId, seguidoId) {
+export async function seguirUsuario(
+    seguidorid,
+    seguidoid
+) {
 
     const consulta = `
-        INSERT INTO seguidores (seguidorid, seguidoid)
-        VALUES ($1, $2)
+        INSERT INTO seguidores
+        (seguidorid, seguidoid)
+        VALUES
+        ($1, $2)
     `;
 
-    await pool.query(consulta, [seguidorId, seguidoId]);
+    await pool.query(
+        consulta,
+        [seguidorid, seguidoid]
+    );
 }
 
-export async function yaSigue(seguidorId, seguidoId) {
+export async function existeSeguimiento(
+    seguidorid,
+    seguidoid
+) {
+
     const consulta = `
-        SELECT * FROM seguidores
-        WHERE seguidorid = $1 AND seguidoid = $2
+        SELECT *
+        FROM seguidores
+        WHERE seguidorid = $1
+        AND seguidoid = $2
     `;
 
-    const resultado = await pool.query(consulta, [seguidorId, seguidoId]);
+    const resultado = await pool.query(
+        consulta,
+        [seguidorid, seguidoid]
+    );
 
-    return resultado.rows.length > 0;
+    return resultado.rows[0];
 }

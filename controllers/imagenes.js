@@ -21,14 +21,3 @@ export async function postImagen(req, res) {
     res.redirect(`/publicaciones/${publicacionid}`);
 }
 
-export async function getImagenes(req, res) {
-
-    const publicacionid = req.params.id;
-
-    const imagenes = await getImagenesByPublicacion(publicacionid);
-
-    res.render("imagenes/lista", {
-        imagenes,
-        publicacionid
-    });
-}
