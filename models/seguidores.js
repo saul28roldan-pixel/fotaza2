@@ -37,3 +37,39 @@ export async function existeSeguimiento(
 
     return resultado.rows[0];
 }
+export async function getSeguidores(usuarioid) {
+
+    const consulta = `
+        SELECT u.*
+        FROM seguidores s
+        INNER JOIN usuarios u
+        ON s.seguidorid = u.id
+        WHERE s.seguidoid = $1
+    `;
+
+    const resultado =
+        await pool.query(
+            consulta,
+            [usuarioid]
+        );
+
+    return resultado.rows;
+}
+export async function getSeguidos(usuarioid) {
+
+    const consulta = `
+        SELECT u.*
+        FROM seguidores s
+        INNER JOIN usuarios u
+        ON s.seguidoid = u.id
+        WHERE s.seguidorid = $1
+    `;
+
+    const resultado =
+        await pool.query(
+            consulta,
+            [usuarioid]
+        );
+
+    return resultado.rows;
+}

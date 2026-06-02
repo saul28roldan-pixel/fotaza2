@@ -5,9 +5,6 @@ import usuariosRouter from "./routes/usuario.js";
 import publicacionesRouter from "./routes/publicaciones.js";
 import seguidoresRouter from "./routes/seguidores.js";
 import imagenesRouter from "./routes/imagenes.js";
-
-
-
 import comentariosRouter from "./routes/comentarios.js";
 
 dotenv.config();
