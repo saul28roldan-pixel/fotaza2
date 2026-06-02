@@ -4,7 +4,10 @@ import {
     getAllPublicaciones,
     getPublicacionesByUsuario
 } from "../models/publicaciones.js";
-
+import {
+    getCantidadSeguidores,
+    getCantidadSeguidos
+} from "../models/seguidores.js";
 import {
     getImagenesByPublicacion
 } from "../models/imagenes.js";
@@ -60,9 +63,18 @@ export async function getMisPublicaciones(req, res) {
         await getPublicacionesByUsuario(
             req.session.usuario.id
         );
+        const cantidadSeguidores =
+    await getCantidadSeguidores(
+        req.session.usuario.id
+    );
+
+const cantidadSeguidos =
+    await getCantidadSeguidos(
+        req.session.usuario.id
+    );
 
     res.render("publicaciones/listamia", {
-        publicaciones
+        publicaciones,cantidadSeguidores,cantidadSeguidos
     });
 }
 

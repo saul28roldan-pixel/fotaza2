@@ -1,6 +1,6 @@
 import {
     seguirUsuario,
-    existeSeguimiento
+    existeSeguimiento,getSeguidores,getSeguidos
 } from "../models/seguidores.js";
 
 export async function postSeguirUsuario(
@@ -42,4 +42,34 @@ export async function postSeguirUsuario(
     );
 
     res.redirect("/publicaciones");
+}
+export async function getMisSeguidores(
+    req,
+    res
+) {
+
+    const seguidores =
+        await getSeguidores(
+            req.session.usuario.id
+        );
+
+    res.render(
+        "seguidores/misseguidores",
+        { seguidores }
+    );
+}
+export async function getMisSeguidos(
+    req,
+    res
+) {
+
+    const seguidos =
+        await getSeguidos(
+            req.session.usuario.id
+        );
+
+    res.render(
+        "seguidores/misseguidos",
+        { seguidos }
+    );
 }

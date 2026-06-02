@@ -1,0 +1,18 @@
+a(href="/mis-publicaciones")
+    button Volver
+
+h1 Usuarios que sigo
+
+if seguidos.length > 0
+
+    each seguido in seguidos
+
+        hr
+
+        h3 #{seguido.nombre} #{seguido.apellido}
+
+        p #{seguido.email}
+
+else
+
+    p Todavía no seguís a nadie.

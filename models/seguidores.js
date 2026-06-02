@@ -73,3 +73,35 @@ export async function getSeguidos(usuarioid) {
 
     return resultado.rows;
 }
+export async function getCantidadSeguidores(usuarioid) {
+
+    const consulta = `
+        SELECT COUNT(*) cantidad
+        FROM seguidores
+        WHERE seguidoid = $1
+    `;
+
+    const resultado =
+        await pool.query(
+            consulta,
+            [usuarioid]
+        );
+
+    return resultado.rows[0].cantidad;
+}
+export async function getCantidadSeguidos(usuarioid) {
+
+    const consulta = `
+        SELECT COUNT(*) cantidad
+        FROM seguidores
+        WHERE seguidorid = $1
+    `;
+
+    const resultado =
+        await pool.query(
+            consulta,
+            [usuarioid]
+        );
+
+    return resultado.rows[0].cantidad;
+}

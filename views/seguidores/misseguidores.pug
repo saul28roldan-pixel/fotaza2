@@ -1,0 +1,18 @@
+a(href="/mis-publicaciones")
+    button Volver
+
+h1 Mis seguidores
+
+if seguidores.length > 0
+
+    each seguidor in seguidores
+
+        hr
+
+        h3 #{seguidor.nombre} #{seguidor.apellido}
+
+        p #{seguidor.email}
+
+else
+
+    p Todavía nadie te sigue.
