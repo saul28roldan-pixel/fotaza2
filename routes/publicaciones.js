@@ -5,7 +5,7 @@ import {
     postNuevaPublicacion,
     getPublicaciones,
     getPublicacion,
-    getMisPublicaciones
+    getMisPublicaciones,getPublicacionesUsuario
 } from "../controllers/publicaciones.js";
 
 const router = express.Router();
@@ -32,4 +32,8 @@ router.get(
     getPublicacion
 );
 
+router.get(
+    "/usuarios/:id/publicaciones",
+    getPublicacionesUsuario
+);
 export default router;

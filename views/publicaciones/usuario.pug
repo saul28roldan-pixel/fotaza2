@@ -1,0 +1,21 @@
+a(href="/mis-seguidos")
+    button Volver
+
+h1 Publicaciones del usuario
+
+if publicaciones.length > 0
+
+    each publicacion in publicaciones
+
+        hr
+
+        h3= publicacion.titulo
+
+        p= publicacion.descripcion
+
+        a(href=`/publicaciones/${publicacion.id}`)
+            button Ver detalle
+
+else
+
+    p Este usuario no tiene publicaciones.

@@ -13,6 +13,9 @@ if seguidos.length > 0
 
         p #{seguido.email}
 
+        a(href=`/usuarios/${seguido.id}/publicaciones`)
+            button Ver publicaciones
+
 else
 
     p Todavía no seguís a nadie.

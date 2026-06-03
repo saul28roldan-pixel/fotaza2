@@ -104,3 +104,18 @@ export async function getPublicacion(req, res) {
     });
 
 }
+export async function getPublicacionesUsuario(
+    req,
+    res
+) {
+
+    const publicaciones =
+        await getPublicacionesByUsuario(
+            req.params.id
+        );
+
+    res.render(
+        "publicaciones/usuario",
+        { publicaciones }
+    );
+}
