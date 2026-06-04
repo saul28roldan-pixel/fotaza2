@@ -2,20 +2,15 @@ import {
     saveValoracion,
     existeValoracion
 } from "../models/valoraciones.js";
-
+import {
+    getImagenById
+} from "../models/imagenes.js";
 export async function postValoracion(
     req,
     res
 ) {
 
-    console.log("SESSION:");
-    console.log(req.session);
-
-    console.log("USUARIO:");
-    console.log(req.session.usuario);
-
-    console.log("PARAMS:");
-    console.log(req.params);
+  
 
     const usuarioid =
         req.session.usuario.id;
@@ -48,5 +43,12 @@ export async function postValoracion(
 
     });
 
-    res.redirect("/publicaciones");
+    const imagen =
+    await getImagenById(
+        req.params.id
+    );
+
+res.redirect(
+    `/publicaciones/${imagen.publicacionid}`
+);
 }

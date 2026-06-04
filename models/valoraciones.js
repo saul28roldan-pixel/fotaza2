@@ -40,3 +40,14 @@ export async function existeValoracion(
 
     return resultado.rows[0];
 }
+export async function getEstadisticasValoracion(imagenid) {
+    const consulta = `
+        SELECT
+            COUNT(*) AS cantidad,
+            ROUND(AVG(puntaje), 1) AS promedio
+        FROM valoraciones
+        WHERE imagenid = $1
+    `;
+    const resultado = await pool.query(consulta, [imagenid]);
+    return resultado.rows[0];
+}

@@ -1,6 +1,8 @@
 
 import { saveComentario } from "../models/comentarios.js";
-
+import {
+    getImagenById
+} from "../models/imagenes.js";
 export async function postComentario(req, res) {
 
     if (!req.session.usuario) {
@@ -15,5 +17,19 @@ export async function postComentario(req, res) {
 
     await saveComentario(comentario);
 
-    res.redirect("/publicaciones");
+   const imagen =
+    await getImagenById(
+        req.params.id
+    );
+
+res.redirect(
+    `/publicaciones/${imagen.publicacionid}`
+); 
+ 
+
+
+
+ 
+
+
 }

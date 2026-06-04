@@ -24,3 +24,19 @@ export async function getImagenesByPublicacion(publicacionid) {
 
     return resultado.rows;
 }
+export async function getImagenById(id) {
+
+    const consulta = `
+        SELECT *
+        FROM imagenes
+        WHERE id = $1
+    `;
+
+    const resultado =
+        await pool.query(
+            consulta,
+            [id]
+        );
+
+    return resultado.rows[0];
+}

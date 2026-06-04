@@ -34,7 +34,6 @@ if imagenes && imagenes.length > 0
         form(action=`/imagenes/${imagen.id}/valorar` method="POST")
 
             select(name="puntaje")
-
                 option(value="1") 1
                 option(value="2") 2
                 option(value="3") 3
@@ -43,12 +42,15 @@ if imagenes && imagenes.length > 0
 
             button(type="submit") Valorar
 
+        p Promedio: #{imagen.valoraciones.promedio}
+        br
+        p Cantidad: #{imagen.valoraciones.cantidad}
+
         h4 Agregar comentario
 
         form(action=`/imagenes/${imagen.id}/comentarios` method="POST")
 
             textarea(name="texto" required)
-
             br
 
             button(type="submit") Comentar
@@ -68,7 +70,6 @@ if usuarioLogueado && usuarioLogueado.id == publicacion.usuarioid
     form(action=`/publicaciones/${publicacion.id}/imagenes` method="POST")
 
         label Ruta de la imagen
-
         br
 
         input(type="text" name="ruta" required)

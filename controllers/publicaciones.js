@@ -15,7 +15,10 @@ import {
 import {
     getComentariosByImagen
 } from "../models/comentarios.js";
-
+import {
+    getEstadisticasValoracion,
+    existeValoracion
+} from "../models/valoraciones.js";
 export function getNuevaPublicacion(req, res) {
 
     res.render("publicaciones/nueva");
@@ -92,6 +95,14 @@ export async function getPublicacion(req, res) {
             await getComentariosByImagen(
                 imagen.id
             );
+        imagen.valoraciones = await getEstadisticasValoracion(imagen.id);
+       if (req.session.usuario) {
+    
+    imagen.yaValoro = await existeValoracion(
+        req.session.usuario.id,  
+        imagen.id                
+    );
+}
 
     }
 
