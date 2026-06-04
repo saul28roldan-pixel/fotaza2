@@ -1,0 +1,26 @@
+h1 Contenido Público
+
+a(href="/")
+    button Volver
+
+hr
+
+if publicaciones.length > 0
+
+    each publicacion in publicaciones
+
+        h3= publicacion.titulo
+
+        if publicacion.descripcion
+            p= publicacion.descripcion
+
+        p Autor: #{publicacion.nombre} #{publicacion.apellido}
+
+        a(href=`/publicaciones/${publicacion.id}`)
+            button Ver publicación
+
+        hr
+
+else
+
+    p No hay publicaciones públicas disponibles.

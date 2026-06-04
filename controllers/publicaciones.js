@@ -2,7 +2,7 @@ import {
     saveOnePublicacion,
     getPublicacionById,
     getAllPublicaciones,
-    getPublicacionesByUsuario
+    getPublicacionesByUsuario,getPublicacionesPublicas
 } from "../models/publicaciones.js";
 import {
     getCantidadSeguidores,
@@ -129,4 +129,18 @@ export async function getPublicacionesUsuario(
         "publicaciones/usuario",
         { publicaciones }
     );
+}
+export async function getContenidoPublico(
+    req,
+    res
+) {
+
+    const publicaciones =
+        await getPublicacionesPublicas();
+
+    res.render(
+        "publicaciones/publicas",
+        { publicaciones }
+    );
+
 }

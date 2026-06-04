@@ -72,3 +72,15 @@ export async function getPublicacionesByUsuario(usuarioid) {
 
     return resultado.rows;
 }
+export async function getPublicacionesPublicas() {
+
+    const consulta = `
+        SELECT *
+        FROM publicaciones
+    `;
+
+    const resultado =
+        await pool.query(consulta);
+
+    return resultado.rows;
+}
