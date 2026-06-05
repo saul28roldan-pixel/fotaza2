@@ -2,7 +2,7 @@ import {
     seguirUsuario,
     existeSeguimiento,getSeguidores,getSeguidos
 } from "../models/seguidores.js";
-
+import { saveNotificacion } from "../models/notificaciones.js";
 export async function postSeguirUsuario(
     req,
     res
@@ -40,6 +40,20 @@ export async function postSeguirUsuario(
         seguidorid,
         seguidoid
     );
+
+
+   
+
+if (publicacion.usuarioid != req.session.usuario.id) {
+
+    await saveNotificacion({
+        usuarioid: publicacion.usuarioid,
+        mensaje: `${req.session.usuario.nombre} comenzo a seguirte`
+    });
+
+}
+
+
 
     res.redirect("/publicaciones");
 }

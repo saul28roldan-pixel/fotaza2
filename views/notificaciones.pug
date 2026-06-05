@@ -1,0 +1,18 @@
+a(href="/")
+    button Volver
+
+h1 Notificaciones
+
+if notificaciones.length > 0
+
+    each n in notificaciones
+
+        hr
+
+        p #{n.mensaje}
+
+        p #{n.fecha}
+
+else
+
+    p No tienes notificaciones

@@ -5,6 +5,9 @@ import {
 import {
     getImagenById
 } from "../models/imagenes.js";
+
+import { getPublicacionById } from "../models/publicaciones.js";
+import { saveNotificacion } from "../models/notificaciones.js";
 export async function postValoracion(
     req,
     res
@@ -47,7 +50,19 @@ export async function postValoracion(
     await getImagenById(
         req.params.id
     );
+    const publicacion =
+    await getPublicacionById(
+        imagen.publicacionid
+    );
 
+if (publicacion.usuarioid != usuarioid) {
+
+    await saveNotificacion({
+        usuarioid: publicacion.usuarioid,
+        mensaje: `${req.session.usuario.nombre} valoró tu imagen`
+    });
+
+}
 res.redirect(
     `/publicaciones/${imagen.publicacionid}`
 );
