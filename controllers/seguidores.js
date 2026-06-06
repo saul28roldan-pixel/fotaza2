@@ -44,18 +44,17 @@ export async function postSeguirUsuario(
 
    
 
-if (publicacion.usuarioid != req.session.usuario.id) {
+
 
     await saveNotificacion({
-        usuarioid: publicacion.usuarioid,
+        usuarioid: seguidoid,
         mensaje: `${req.session.usuario.nombre} comenzo a seguirte`
     });
 
-}
 
 
+   res.redirect(`/publicaciones/${req.body.publicacionid}`);
 
-    res.redirect("/publicaciones");
 }
 export async function getMisSeguidores(
     req,

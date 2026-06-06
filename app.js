@@ -8,6 +8,7 @@ import imagenesRouter from "./routes/imagenes.js";
 import comentariosRouter from "./routes/comentarios.js";
 import valoracionRouter from "./routes/valoraciones.js";
 import notificacionesRouter from "./routes/notificaciones.js";
+import denunciasRouter  from "./routes/denuncia.js";
 dotenv.config();
 
 const app = express();
@@ -35,6 +36,7 @@ app.use(seguidoresRouter);
 app.use(imagenesRouter);
 app.use(valoracionRouter);
 app.use(notificacionesRouter);
+app.use(denunciasRouter);
 app.get("/", (req, res) => {
 
     if (req.session.usuario) {
