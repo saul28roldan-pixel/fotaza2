@@ -1,0 +1,19 @@
+h1 Publicaciones denunciadas
+
+each publicacion in publicaciones
+
+    p= publicacion.titulo
+
+    form(
+        action=`/validacion/baja/${publicacion.id}`
+        method="POST"
+    )
+        button Dar de baja
+
+    form(
+        action=`/validacion/desestimar/${publicacion.id}`
+        method="POST"
+    )
+        button Desestimar
+
+    hr

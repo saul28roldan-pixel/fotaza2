@@ -40,3 +40,18 @@ export async function getImagenById(id) {
 
     return resultado.rows[0];
 }
+export async function deleteImagenesByPublicacion(
+    publicacionid
+) {
+
+    const query = `
+        DELETE FROM imagenes
+        WHERE publicacionid = $1
+    `;
+
+    await pool.query(
+        query,
+        [publicacionid]
+    );
+
+}

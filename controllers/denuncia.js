@@ -2,7 +2,7 @@
 
 import { existeDenuncia,saveDenuncia } from "../models/denuncia.js";
 
-
+import { saveComentario } from "../models/comentarios.js";
 
 export async function postDenuncia(
     req,
@@ -28,6 +28,7 @@ await saveDenuncia({
     motivo: req.body.motivo,
     descripcion: req.body.descripcion
 });
+
 
 
 

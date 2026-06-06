@@ -30,3 +30,22 @@ export async function getComentariosByImagen(imagenid) {
 
     return resultado.rows;
 }
+export async function deleteComentariosByPublicacion(
+    publicacionid
+) {
+
+    const query = `
+        DELETE FROM comentarios
+        WHERE imagenid IN (
+            SELECT id
+            FROM imagenes
+            WHERE publicacionid = $1
+        )
+    `;
+
+    await pool.query(
+        query,
+        [publicacionid]
+    );
+
+}

@@ -37,3 +37,55 @@ export async function getUsuarioByEmail(email) {
 
     return resultado.rows[0];
 }
+
+export async function desactivarUsuario(
+    usuarioid
+) {
+
+    const query = `
+        UPDATE usuarios
+        SET activo = false
+        WHERE id = $1
+    `;
+
+    await pool.query(
+        query,
+        [usuarioid]
+    );
+
+}
+export async function getUsuarioById(
+    id
+) {
+
+    const query = `
+        SELECT *
+        FROM usuarios
+        WHERE id = $1
+    `;
+
+    const result =
+        await pool.query(
+            query,
+            [id]
+        );
+
+    return result.rows[0];
+}
+export async function sumarPublicacionBajada(
+    usuarioid
+) {
+
+    const query = `
+        UPDATE usuarios
+        SET publicacionesbajadas =
+            publicacionesbajadas + 1
+        WHERE id = $1
+    `;
+
+    await pool.query(
+        query,
+        [usuarioid]
+    );
+
+}

@@ -51,3 +51,22 @@ export async function getEstadisticasValoracion(imagenid) {
     const resultado = await pool.query(consulta, [imagenid]);
     return resultado.rows[0];
 }
+export async function deleteValoracionesByPublicacion(
+    publicacionid
+) {
+
+    const query = `
+        DELETE FROM valoraciones
+        WHERE imagenid IN (
+            SELECT id
+            FROM imagenes
+            WHERE publicacionid = $1
+        )
+    `;
+
+    await pool.query(
+        query,
+        [publicacionid]
+    );
+
+}

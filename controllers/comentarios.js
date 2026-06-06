@@ -5,6 +5,7 @@ import {
 } from "../models/imagenes.js";
 import { saveNotificacion } from "../models/notificaciones.js";
 import { getPublicacionById } from "../models/publicaciones.js";
+
 export async function postComentario(req, res) {
 
     if (!req.session.usuario) {
@@ -16,6 +17,9 @@ export async function postComentario(req, res) {
         usuarioid: req.session.usuario.id,
         imagenid: req.params.id
     };
+
+   
+
 
     await saveComentario(comentario);
  

@@ -9,6 +9,12 @@ a(href="/publicaciones/nueva")
     button Nueva publicación
 a(href="/notificaciones")
     button Notificaciones
+
+
+if usuarioLogueado && usuarioLogueado.rol == "validador"
+
+    a(href="/validacion")
+        button Validar publicaciones
 hr
 h1 Publicaciones de la comunidad
 

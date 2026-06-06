@@ -47,9 +47,14 @@ export async function getPublicaciones(req, res) {
     const publicaciones =
         await getAllPublicaciones();
 
-    res.render("publicaciones/lista", {
-        publicaciones
-    });
+      res.render(
+        "publicaciones/lista",
+        {
+            publicaciones,
+            usuarioLogueado:
+                req.session.usuario
+        }
+    );
 
 }
 
