@@ -6,7 +6,7 @@ import {
 } from "../models/publicaciones.js";
 
 import {
-    deleteDenunciasByImagen,deleteDenunciasByPublicacion
+    deleteDenunciasByPublicacion
 } from "../models/denuncia.js";
 
 import {
@@ -28,29 +28,6 @@ import {
     deleteValoracionesByPublicacion
 } from "../models/valoraciones.js";
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 export async function getValidacion(
     req,
     res
@@ -65,20 +42,14 @@ export async function getValidacion(
     );
 
 }
-export async function postDesestimar(
-    req,
-    res
-) {
 
+export async function postDesestimar(req, res) {
 
-    await deleteDenunciasByImagen(
+    await deleteDenunciasByPublicacion(  // ← cambiar esto
         req.params.id
     );
 
-    res.redirect(
-        "/validacion"
-    );
-
+    res.redirect("/validacion");
 }
 export async function postBajaPublicacion(
     req,

@@ -1,0 +1,17 @@
+a(href=`/publicaciones/${publicacionid}`)
+    button Volver
+
+h1 Comentarios denunciados
+
+if comentarios.length > 0
+    each comentario in comentarios
+        p #{comentario.nombre} #{comentario.apellido}: #{comentario.texto}
+        p Motivo: #{comentario.motivo}
+        p Descripción: #{comentario.descripcion}
+
+        form(action=`/comentarios/${comentario.comentarioid}/borrar` method="POST")
+            input(type="hidden" name="publicacionid" value=publicacionid)
+            button Borrar comentario
+        hr
+else
+    p No hay comentarios denunciados

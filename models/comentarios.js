@@ -49,3 +49,9 @@ export async function deleteComentariosByPublicacion(
     );
 
 }
+export async function deleteComentario(comentarioid) {
+    await pool.query(
+        "DELETE FROM comentarios WHERE id = $1",
+        [comentarioid]
+    );
+}

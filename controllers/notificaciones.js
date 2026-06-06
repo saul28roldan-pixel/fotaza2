@@ -1,7 +1,10 @@
 import { getNotificaciones } from "../models/notificaciones.js";
 
 export async function getNotificacionesUsuario(req, res) {
-
+    
+    if (!req.session.usuario) {
+        return res.redirect("/login");
+    }
     const notificaciones =
         await getNotificaciones(req.session.usuario.id);
 

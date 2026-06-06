@@ -1,10 +1,32 @@
 
-import { saveComentario } from "../models/comentarios.js";
+import { saveComentario ,deleteComentario} from "../models/comentarios.js";
 import {
     getImagenById
 } from "../models/imagenes.js";
 import { saveNotificacion } from "../models/notificaciones.js";
 import { getPublicacionById } from "../models/publicaciones.js";
+
+
+
+
+import {
+    saveDenunciaComentario,
+    getComentariosDenunciadosByPublicacion,
+    deleteDenunciasByComentario
+} from "../models/denuncia.js";
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 export async function postComentario(req, res) {
 
@@ -52,4 +74,32 @@ res.redirect(
  
 
 
+}
+
+
+
+export async function postDenunciaComentario(req, res) {
+    await saveDenunciaComentario({
+        usuarioid: req.session.usuario.id,
+        comentarioid: req.params.id,
+        motivo: req.body.motivo,
+        descripcion: req.body.descripcion
+    });
+    res.redirect(`/publicaciones/${req.body.publicacionid}`);
+}
+
+
+export async function getDenunciasComentarios(req, res) {
+    const comentarios = await getComentariosDenunciadosByPublicacion(req.params.id);
+    res.render("publicaciones/denuncias.comentarios", {
+        comentarios,
+        publicacionid: req.params.id
+    });
+}
+
+
+export async function postBorrarComentario(req, res) {
+    await deleteDenunciasByComentario(req.params.id);
+    await deleteComentario(req.params.id);
+    res.redirect(`/publicaciones/${req.body.publicacionid}/denuncias.comentarios`);
 }

@@ -120,3 +120,34 @@ export async function deleteDenunciasByPublicacion(
     );
 
 }
+export async function saveDenunciaComentario(denuncia) {
+    const query = `
+        INSERT INTO denuncias (usuarioid, comentarioid, motivo, descripcion)
+        VALUES ($1, $2, $3, $4)
+    `;
+    await pool.query(query, [
+        denuncia.usuarioid,
+        denuncia.comentarioid,
+        denuncia.motivo,
+        denuncia.descripcion
+    ]);
+}
+
+export async function getComentariosDenunciadosByPublicacion(publicacionid) {
+    const query = `
+        SELECT d.id, d.motivo, d.descripcion, c.id AS comentarioid, c.texto, u.nombre, u.apellido
+        FROM denuncias d
+        JOIN comentarios c ON d.comentarioid = c.id
+        JOIN usuarios u ON c.usuarioid = u.id
+        JOIN imagenes i ON c.imagenid = i.id
+        WHERE i.publicacionid = $1
+    `;
+    const result = await pool.query(query, [publicacionid]);
+    return result.rows;
+}
+export async function deleteDenunciasByComentario(comentarioid) {
+    await pool.query(
+        "DELETE FROM denuncias WHERE comentarioid = $1",
+        [comentarioid]
+    );
+}

@@ -32,6 +32,8 @@ export async function postLogin(req, res) {
     const contrasena = req.body.contrasena;
 
     const usuario = await getUsuarioByEmail(email);
+ 
+
 
     if (!usuario) {
 
@@ -44,7 +46,12 @@ export async function postLogin(req, res) {
         return res.send("Contraseña incorrecta");
 
     }
+if (!usuario.activo) {
 
+    return res.send(
+        "Tu cuenta ha sido inactivada"
+    );
+    }
    req.session.usuario = usuario;
     
 res.redirect("/publicaciones");

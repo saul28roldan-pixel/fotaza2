@@ -20,13 +20,16 @@ import {
     existeValoracion
 } from "../models/valoraciones.js";
 export function getNuevaPublicacion(req, res) {
-
+   
+    if (!req.session.usuario) {
+        return res.redirect("/login");
+    }
     res.render("publicaciones/nueva");
 
 }
 
 export async function postNuevaPublicacion(req, res) {
-
+    
     const nuevaPublicacion = {
 
         titulo: req.body.titulo,
