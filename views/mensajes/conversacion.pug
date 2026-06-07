@@ -1,0 +1,24 @@
+a(href="/publicaciones")
+    button Volver
+
+h1 Conversación con #{otroUsuario.nombre} #{otroUsuario.apellido}
+
+p Perfil: #{otroUsuario.nombre} #{otroUsuario.apellido} - #{otroUsuario.email}
+
+hr
+
+if mensajes.length > 0
+    each mensaje in mensajes
+        p
+            strong #{mensaje.nombre} #{mensaje.apellido}:
+            |  #{mensaje.texto}
+            small  - #{mensaje.fecha}
+        hr
+else
+    p No hay mensajes aún
+
+form(action=`/mensajes/${otroUsuario.id}` method="POST")
+    textarea(name="texto" placeholder="Escribí tu mensaje" required)
+    br
+    br
+    button(type="submit") Enviar

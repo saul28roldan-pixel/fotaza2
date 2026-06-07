@@ -10,6 +10,10 @@ import valoracionRouter from "./routes/valoraciones.js";
 import notificacionesRouter from "./routes/notificaciones.js";
 import denunciasRouter  from "./routes/denuncia.js";
 import validorRouter from "./routes/validor.js";
+import mensajesRouter from "./routes/mensajes.js";
+
+
+
 dotenv.config();
 
 const app = express();
@@ -29,7 +33,7 @@ app.use(
         saveUninitialized: false
     })
 );
-
+app.use(mensajesRouter);
 app.use(publicacionesRouter);
 app.use(usuariosRouter);
 app.use(comentariosRouter);

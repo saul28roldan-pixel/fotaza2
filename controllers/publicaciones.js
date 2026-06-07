@@ -19,12 +19,22 @@ import {
     getEstadisticasValoracion,
     existeValoracion
 } from "../models/valoraciones.js";
-export function getNuevaPublicacion(req, res) {
+import {
+    getAllEtiquetas,
+    saveEtiquetaPublicacion
+} from "../models/etiquetas.js";
+
+
+export async function getNuevaPublicacion(req, res) {
    
     if (!req.session.usuario) {
         return res.redirect("/login");
     }
-    res.render("publicaciones/nueva");
+
+ const etiquetas = await getAllEtiquetas();
+    res.render("publicaciones/nueva", { etiquetas });
+
+ 
 
 }
 
@@ -40,6 +50,16 @@ export async function postNuevaPublicacion(req, res) {
 
     const publicacion =
         await saveOnePublicacion(nuevaPublicacion);
+
+const etiquetas = req.body.etiquetas;
+    if (etiquetas) {
+        const lista = Array.isArray(etiquetas) ? etiquetas : [etiquetas];
+        for (const etiquetaid of lista) {
+            await saveEtiquetaPublicacion(publicacion.id, etiquetaid);
+        }
+    }
+
+
 
     res.redirect(`/publicaciones/${publicacion.id}`);
 

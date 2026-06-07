@@ -8,7 +8,7 @@ import {
 } from "../controllers/comentarios.js";
 const router = express.Router();
 router.post("/comentarios/:id/denunciar", postDenunciaComentario);
-router.get("/publicaciones/:id/denuncias.comentarios", getDenunciasComentarios);
+router.get("/publicaciones/:id/denuncias-comentarios", getDenunciasComentarios);
 router.post("/comentarios/:id/borrar", postBorrarComentario);
 
 

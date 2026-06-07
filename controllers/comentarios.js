@@ -91,7 +91,7 @@ export async function postDenunciaComentario(req, res) {
 
 export async function getDenunciasComentarios(req, res) {
     const comentarios = await getComentariosDenunciadosByPublicacion(req.params.id);
-    res.render("publicaciones/denuncias.comentarios", {
+    res.render("publicaciones/denuncias-comentarios", {
         comentarios,
         publicacionid: req.params.id
     });
@@ -101,5 +101,5 @@ export async function getDenunciasComentarios(req, res) {
 export async function postBorrarComentario(req, res) {
     await deleteDenunciasByComentario(req.params.id);
     await deleteComentario(req.params.id);
-    res.redirect(`/publicaciones/${req.body.publicacionid}/denuncias.comentarios`);
+    res.redirect(`/publicaciones/${req.body.publicacionid}/denuncias-comentarios`);
 }
