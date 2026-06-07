@@ -1,29 +1,22 @@
-a(href="/logout")
-    button Cerrar sesión
+extends ../layout
 
-a(href="/mis-publicaciones")
-    button Mis publicaciones
-a(href="/")
-    button Volver
-a(href="/publicaciones/nueva")
-    button Nueva publicación
-a(href="/notificaciones")
-    button Notificaciones
-h1 Publicaciones del usuario
+block contenido
 
-if publicaciones.length > 0
+    h1 Publicaciones del usuario
 
-    each publicacion in publicaciones
+    if publicaciones.length > 0
 
-        hr
+        each publicacion in publicaciones
 
-        h3= publicacion.titulo
+            hr
 
-        p= publicacion.descripcion
+            h3= publicacion.titulo
 
-        a(href=`/publicaciones/${publicacion.id}`)
-            button Ver detalle
+            p= publicacion.descripcion
 
-else
+            a(href=`/publicaciones/${publicacion.id}`)
+                button Ver detalle
 
-    p Este usuario no tiene publicaciones.
+    else
+
+        p Este usuario no tiene publicaciones.

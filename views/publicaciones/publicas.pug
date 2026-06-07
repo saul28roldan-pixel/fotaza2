@@ -1,38 +1,27 @@
-a(href="/logout")
-    button Cerrar sesión
-a(href="/")
-    button Volver
-a(href="/mis-publicaciones")
-    button Mis publicaciones
+extends ../layout
 
-a(href="/publicaciones/nueva")
-    button Nueva publicación
-a(href="/notificaciones")
-    button Notificaciones
+block contenido
 
+    h1 Contenido Público
 
+    hr
 
-h1 Contenido Público
+    if publicaciones.length > 0
 
+        each publicacion in publicaciones
 
-hr
+            h3= publicacion.titulo
 
-if publicaciones.length > 0
+            if publicacion.descripcion
+                p= publicacion.descripcion
 
-    each publicacion in publicaciones
+            p Autor: #{publicacion.nombre} #{publicacion.apellido}
 
-        h3= publicacion.titulo
+            a(href=`/publicaciones/${publicacion.id}`)
+                button Ver publicación
 
-        if publicacion.descripcion
-            p= publicacion.descripcion
+            hr
 
-        p Autor: #{publicacion.nombre} #{publicacion.apellido}
+    else
 
-        a(href=`/publicaciones/${publicacion.id}`)
-            button Ver publicación
-
-        hr
-
-else
-
-    p No hay publicaciones públicas disponibles.
+        p No hay publicaciones públicas disponibles.

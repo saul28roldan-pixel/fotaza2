@@ -1,24 +1,27 @@
-a(href="/publicaciones")
-    button Volver
+extends ../layout
 
-h1 Conversación con #{otroUsuario.nombre} #{otroUsuario.apellido}
+block contenido
 
-p Perfil: #{otroUsuario.nombre} #{otroUsuario.apellido} - #{otroUsuario.email}
+    h1 Conversación con #{otroUsuario.nombre} #{otroUsuario.apellido}
 
-hr
+    p Perfil: #{otroUsuario.nombre} #{otroUsuario.apellido} - #{otroUsuario.email}
 
-if mensajes.length > 0
-    each mensaje in mensajes
-        p
-            strong #{mensaje.nombre} #{mensaje.apellido}:
-            |  #{mensaje.texto}
-            small  - #{mensaje.fecha}
-        hr
-else
-    p No hay mensajes aún
+    hr
 
-form(action=`/mensajes/${otroUsuario.id}` method="POST")
-    textarea(name="texto" placeholder="Escribí tu mensaje" required)
-    br
-    br
-    button(type="submit") Enviar
+    if mensajes.length > 0
+        each mensaje in mensajes
+            p
+                strong #{mensaje.nombre} #{mensaje.apellido}:
+                |  #{mensaje.texto}
+                small  - #{mensaje.fecha}
+            hr
+    else
+        p No hay mensajes aún
+
+    hr
+
+    form(action=`/mensajes/${otroUsuario.id}` method="POST")
+        textarea(name="texto" placeholder="Escribí tu mensaje" required)
+        br
+        br
+        button(type="submit") Enviar

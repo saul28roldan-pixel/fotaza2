@@ -1,21 +1,22 @@
-a(href="/mis-publicaciones")
-    button Volver
+extends ../layout
 
-h1 Mis seguidores
+block contenido
 
-if seguidores.length > 0
+    h1 Mis seguidores
 
-    each seguidor in seguidores
+    if seguidores.length > 0
 
-        hr
+        each seguidor in seguidores
 
-        h3 #{seguidor.nombre} #{seguidor.apellido}
+            hr
 
-        p #{seguidor.email}
+            h3 #{seguidor.nombre} #{seguidor.apellido}
 
-        a(href=`/usuarios/${seguidor.id}/publicaciones`)
-            button Ver publicaciones
+            p #{seguidor.email}
 
-else
+            a(href=`/usuarios/${seguidor.id}/publicaciones`)
+                button Ver publicaciones
 
-    p Todavía nadie te sigue.
+    else
+
+        p Todavía nadie te sigue.

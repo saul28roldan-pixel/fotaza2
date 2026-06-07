@@ -1,0 +1,41 @@
+extends ../layout
+
+block contenido
+
+    h1 Buscador
+
+    form(action="/buscador" method="GET")
+
+        label Título
+        br
+        input(type="text" name="titulo")
+        br
+        br
+
+        label Autor
+        br
+        input(type="text" name="autor")
+        br
+        br
+
+        label Etiqueta
+        br
+        select(name="etiqueta")
+            option(value="") Todas
+            each etiqueta in etiquetas
+                option(value=etiqueta.nombre) #{etiqueta.nombre}
+        br
+        br
+
+        button(type="submit") Buscar
+
+    hr
+
+    if publicaciones && publicaciones.length > 0
+        each publicacion in publicaciones
+            h3 #{publicacion.titulo}
+            p #{publicacion.descripcion}
+            p Autor: #{publicacion.nombre} #{publicacion.apellido}
+            a(href=`/publicaciones/${publicacion.id}`)
+                button Ver publicación
+            hr

@@ -1,26 +1,20 @@
-a(href="/logout")
-    button Cerrar sesión
-a(href="/")
-    button Volver
-a(href="/mis-publicaciones")
-    button Mis publicaciones
+extends ./layout
 
-a(href="/publicaciones/nueva")
-    button Nueva publicación
+block contenido
 
 
-h1 Notificaciones
+ h1 Notificaciones
 
-if notificaciones.length > 0
+ if notificaciones.length > 0
 
-    each n in notificaciones
+     each n in notificaciones
 
-        hr
+         hr
 
-        p #{n.mensaje}
+         p #{n.mensaje}
 
-        p #{n.fecha}
+         p #{n.fecha}
 
-else
+ else
 
-    p No tienes notificaciones
+     p No tienes notificaciones

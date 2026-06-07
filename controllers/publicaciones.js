@@ -2,7 +2,7 @@ import {
     saveOnePublicacion,
     getPublicacionById,
     getAllPublicaciones,
-    getPublicacionesByUsuario,getPublicacionesPublicas
+    getPublicacionesByUsuario,getPublicacionesPublicas,buscarPublicaciones
 } from "../models/publicaciones.js";
 import {
     getCantidadSeguidores,
@@ -171,4 +171,24 @@ export async function getContenidoPublico(
         { publicaciones }
     );
 
+}
+export async function getBuscador(req, res) {
+
+    const titulo = req.query.titulo;
+    const autor = req.query.autor;
+    const etiqueta = req.query.etiqueta;
+
+    let publicaciones = [];
+
+    if (titulo || autor || etiqueta) {
+        publicaciones = await buscarPublicaciones(titulo, autor, etiqueta);
+    }
+
+    const etiquetas = await getAllEtiquetas();
+
+    res.render("publicaciones/buscador", {
+        publicaciones,
+        etiquetas,
+        usuarioLogueado: req.session.usuario
+    });
 }

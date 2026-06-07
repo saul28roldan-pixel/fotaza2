@@ -131,3 +131,29 @@ export async function deletePublicacion(
     );
 
 }
+export async function buscarPublicaciones(titulo, autor, etiqueta) {
+
+    let query = `
+        SELECT DISTINCT p.*, u.nombre, u.apellido
+        FROM publicaciones p
+        JOIN usuarios u ON p.usuarioid = u.id
+        LEFT JOIN publicaciones_etiquetas pe ON p.id = pe.publicacionid
+        LEFT JOIN etiquetas e ON pe.etiquetaid = e.id
+        WHERE 1=1
+    `;
+
+    if (titulo) {
+        query += ` AND p.titulo ILIKE '%${titulo}%'`;
+    }
+
+    if (autor) {
+        query += ` AND (u.nombre ILIKE '%${autor}%' OR u.apellido ILIKE '%${autor}%')`;
+    }
+
+    if (etiqueta) {
+        query += ` AND e.nombre = '${etiqueta}'`;
+    }
+
+    const result = await pool.query(query);
+    return result.rows;
+}

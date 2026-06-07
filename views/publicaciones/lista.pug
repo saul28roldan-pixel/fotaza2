@@ -1,29 +1,18 @@
-a(href="/logout")
-    button Cerrar sesión
-a(href="/")
-    button Volver
-a(href="/mis-publicaciones")
-    button Mis publicaciones
+extends ../layout
 
-a(href="/publicaciones/nueva")
-    button Nueva publicación
-a(href="/notificaciones")
-    button Notificaciones
+block contenido
 
+    h1 Publicaciones de la comunidad
 
-if usuarioLogueado && usuarioLogueado.rol == "validador"
+    each publicacion in publicaciones
 
-    a(href="/validacion")
-        button Validar publicaciones
-hr
-h1 Publicaciones de la comunidad
+        h3= publicacion.titulo
 
+        p Autor: #{publicacion.nombre} #{publicacion.apellido}
 
-each publicacion in publicaciones
+        a(href=`/publicaciones/${publicacion.id}`)
+            button Ver
 
-    h3= publicacion.titulo
+        hr
 
-    p Autor: #{publicacion.nombre} #{publicacion.apellido}
-
-    a(href=`/publicaciones/${publicacion.id}`)
-        button Ver
+    

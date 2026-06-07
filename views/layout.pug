@@ -1,0 +1,26 @@
+html
+    head
+        meta(charset="UTF-8")
+        title Fotaza
+    body
+        nav
+            a(href="/logout")
+                button Cerrar sesión
+            a(href="/")
+                button Volver
+            a(href="/mis-publicaciones")
+                button Mis publicaciones
+            a(href="/publicaciones/nueva")
+                button Nueva publicación
+            a(href="/notificaciones")
+                button Notificaciones
+            a(href="/buscador")
+                button Buscador
+
+            if usuarioLogueado && usuarioLogueado.rol == "validador"
+                a(href="/validacion")
+                    button Validar publicaciones
+
+        hr
+
+        block contenido

@@ -1,37 +1,29 @@
-a(href="/logout")
-    button Cerrar sesión
-a(href="/")
-    button Volver
-a(href="/mis-publicaciones")
-    button Mis publicaciones
+extends ../layout
 
-a(href="/publicaciones/nueva")
-    button Nueva publicación
-a(href="/notificaciones")
-    button Notificaciones
-hr
+block contenido
 
-h3 Seguidores: #{cantidadSeguidores}
+    h3 Seguidores: #{cantidadSeguidores}
 
-h3 Seguidos: #{cantidadSeguidos}
+    h3 Seguidos: #{cantidadSeguidos}
 
-a(href="/mis-seguidores")
-    button Ver mis seguidores
+    a(href="/mis-seguidores")
+        button Ver mis seguidores
 
-a(href="/mis-seguidos")
-    button Ver a quién sigo
+    a(href="/mis-seguidos")
+        button Ver a quién sigo
 
-br
-br
+    br
+    br
 
-h1 Mis publicaciones
+    h1 Mis publicaciones
 
+    each publicacion in publicaciones
 
-each publicacion in publicaciones
+        h3= publicacion.titulo
 
-    h3= publicacion.titulo
+        p= publicacion.descripcion
 
-    p= publicacion.descripcion
+        a(href=`/publicaciones/${publicacion.id}`)
+            button Ver
 
-    a(href=`/publicaciones/${publicacion.id}`)
-        button Ver
+        hr
