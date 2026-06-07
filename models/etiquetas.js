@@ -11,3 +11,9 @@ export async function saveEtiquetaPublicacion(publicacionid, etiquetaid) {
         [publicacionid, etiquetaid]
     );
 }
+export async function deleteEtiquetasByPublicacion(publicacionid) {
+    await pool.query(
+        "DELETE FROM publicaciones_etiquetas WHERE publicacionid = $1",
+        [publicacionid]
+    );
+}

@@ -18,7 +18,7 @@ import {
 
 import { deleteImagenesByPublicacion } from "../models/imagenes.js";
 
-
+import { deleteEtiquetasByPublicacion } from "../models/etiquetas.js";
 
 import {
     deleteComentariosByPublicacion
@@ -45,7 +45,7 @@ export async function getValidacion(
 
 export async function postDesestimar(req, res) {
 
-    await deleteDenunciasByPublicacion(  // ← cambiar esto
+    await deleteDenunciasByPublicacion(  
         req.params.id
     );
 
@@ -95,7 +95,9 @@ export async function postBajaPublicacion(
     await deleteImagenesByPublicacion(
         publicacion.id
     );
-
+await deleteEtiquetasByPublicacion(
+    publicacion.id
+);
     await deletePublicacion(
         publicacion.id
     );
