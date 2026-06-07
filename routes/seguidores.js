@@ -1,7 +1,7 @@
 import express from "express";
 
 import {
-    postSeguirUsuario,getMisSeguidores,getMisSeguidos
+    postSeguirUsuario,getMisSeguidores,getMisSeguidos,postDejarDeSeguir
 } from "../controllers/seguidores.js";
 
 const router = express.Router();
@@ -11,7 +11,7 @@ router.post(
     postSeguirUsuario
 );
 
-
+router.post("/usuarios/:id/dejar-de-seguir", postDejarDeSeguir);
 router.get(
     "/mis-seguidores",
     getMisSeguidores

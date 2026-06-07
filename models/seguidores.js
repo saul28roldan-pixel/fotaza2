@@ -104,4 +104,11 @@ export async function getCantidadSeguidos(usuarioid) {
         );
 
     return resultado.rows[0].cantidad;
+}export async function dejarDeSeguir(seguidorid, seguidoid) {
+    const consulta = `
+        DELETE FROM seguidores
+        WHERE seguidorid = $1
+        AND seguidoid = $2
+    `;
+    await pool.query(consulta, [seguidorid, seguidoid]);
 }

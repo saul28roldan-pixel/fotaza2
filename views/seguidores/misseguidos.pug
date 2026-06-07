@@ -18,10 +18,12 @@ block contenido
             a(href=`/usuarios/${seguido.id}/publicaciones`)
                 button Ver publicaciones
 
+            form(action=`/usuarios/${seguido.id}/dejar-de-seguir` method="POST")
+                button(type="submit") Dejar de seguir
+
     else
 
-        p Todavía no seguis a nadie
-
+        p Todavía no seguís a nadie
 
 
 

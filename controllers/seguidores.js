@@ -1,8 +1,16 @@
 import {
     seguirUsuario,
-    existeSeguimiento,getSeguidores,getSeguidos
+    existeSeguimiento,getSeguidores,getSeguidos,dejarDeSeguir
 } from "../models/seguidores.js";
 import { saveNotificacion } from "../models/notificaciones.js";
+
+export async function postDejarDeSeguir(req, res) {
+    await dejarDeSeguir(
+        req.session.usuario.id,
+        req.params.id
+    );
+    res.redirect("/mis-seguidos");
+}
 export async function postSeguirUsuario(
     req,
     res
