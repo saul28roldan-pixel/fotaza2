@@ -1,22 +1,25 @@
-a(href="/publicaciones")
+extends ../layout
+block contenido
+
+  a(href="/publicaciones")
     button Volver
 
-h1 Publicaciones denunciadas
+  h1 Publicaciones denunciadas
 
-each publicacion in publicaciones
+  each publicacion in publicaciones
 
     h3= publicacion.titulo
 
     form(
-        action=`/validacion/baja/${publicacion.id}`
-        method="POST"
+      action=`/validacion/baja/${publicacion.id}`
+      method="POST"
     )
-        button Dar de baja
+      button Dar de baja
 
     form(
-        action=`/validacion/desestimar/${publicacion.id}`
-        method="POST"
+      action=`/validacion/desestimar/${publicacion.id}`
+      method="POST"
     )
-        button Desestimar denuncias
+      button Desestimar denuncias
 
     hr

@@ -27,6 +27,9 @@ app.set("view engine", "pug");
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 app.use(
+    express.static("public")
+);
+app.use(
     session({
         secret: "fotaza2026",
         resave: false,
