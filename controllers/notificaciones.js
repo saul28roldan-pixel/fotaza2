@@ -1,4 +1,4 @@
-import { getNotificaciones } from "../models/notificaciones.js";
+import { getNotificaciones ,marcarComoLeida} from "../models/notificaciones.js";
 
 export async function getNotificacionesUsuario(req, res) {
     
@@ -11,4 +11,18 @@ export async function getNotificacionesUsuario(req, res) {
     res.render("notificaciones", {
         notificaciones
     });
+}
+export async function postMarcarLeida(
+    req,
+    res
+) {
+
+    await marcarComoLeida(
+        req.params.id
+    );
+
+    res.redirect(
+        "/notificaciones"
+    );
+
 }

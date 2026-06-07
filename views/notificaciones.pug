@@ -2,19 +2,30 @@ extends ./layout
 
 block contenido
 
+    h1 Notificaciones
 
- h1 Notificaciones
+    if notificaciones.length > 0
 
- if notificaciones.length > 0
+        each n in notificaciones
 
-     each n in notificaciones
+            hr
 
-         hr
+            p #{n.mensaje}
 
-         p #{n.mensaje}
+            p #{n.fecha}
 
-         p #{n.fecha}
+            if !n.leida
 
- else
+                form(
+                    action=`/notificaciones/leer/${n.id}`
+                    method="POST"
+                )
 
-     p No tienes notificaciones
+             
+                    button Marcar como leída
+            else
+
+                p Leída
+    else
+
+        p No tienes notificaciones

@@ -27,3 +27,19 @@ export async function getNotificaciones(usuarioid) {
 
     return result.rows;
 }
+export async function marcarComoLeida(
+    id
+) {
+
+    const query = `
+        UPDATE notificaciones
+        SET leida = true
+        WHERE id = $1
+    `;
+
+    await pool.query(
+        query,
+        [id]
+    );
+
+}

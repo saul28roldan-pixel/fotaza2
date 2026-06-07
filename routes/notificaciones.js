@@ -1,6 +1,6 @@
 import { Router } from "express";
 import {
-    getNotificacionesUsuario
+    getNotificacionesUsuario,postMarcarLeida
 } from "../controllers/notificaciones.js";
 
 const router = Router();
@@ -9,5 +9,8 @@ router.get(
     "/notificaciones",
     getNotificacionesUsuario
 );
-
+router.post(
+    "/notificaciones/leer/:id",
+    postMarcarLeida
+);
 export default router;
