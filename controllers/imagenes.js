@@ -10,7 +10,7 @@ export async function postImagen(req, res) {
 
     const publicacionid = req.params.id;
 
-    // acá asumimos que ya tenés la ruta lista (después podés meter multer)
+    
     const ruta = req.body.ruta;
 
 

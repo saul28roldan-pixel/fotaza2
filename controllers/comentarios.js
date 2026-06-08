@@ -17,17 +17,6 @@ import {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
 export async function postComentario(req, res) {
 
     if (!req.session.usuario) {
@@ -76,8 +65,6 @@ res.redirect(
 
 }
 
-
-
 export async function postDenunciaComentario(req, res) {
     await saveDenunciaComentario({
         usuarioid: req.session.usuario.id,
@@ -88,7 +75,6 @@ export async function postDenunciaComentario(req, res) {
     res.redirect(`/publicaciones/${req.body.publicacionid}`);
 }
 
-
 export async function getDenunciasComentarios(req, res) {
     const comentarios = await getComentariosDenunciadosByPublicacion(req.params.id);
     res.render("publicaciones/denuncias-comentarios", {
@@ -96,7 +82,6 @@ export async function getDenunciasComentarios(req, res) {
         publicacionid: req.params.id
     });
 }
-
 
 export async function postBorrarComentario(req, res) {
     await deleteDenunciasByComentario(req.params.id);
