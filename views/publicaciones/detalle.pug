@@ -83,28 +83,29 @@ block contenido
         br
         br
 
-      h4 Valorar imagen
+      if usuarioLogueado && usuarioLogueado.id != publicacion.usuarioid
 
-      form(
-        action=`/imagenes/${imagen.id}/valorar`
-        method="POST"
-      )
+        h4 Valorar imagen
 
-        select(name="puntaje")
+        form(
+          action=`/imagenes/${imagen.id}/valorar`
+          method="POST"
+        )
 
-          option(value="1") 1
-          option(value="2") 2
-          option(value="3") 3
-          option(value="4") 4
-          option(value="5") 5
+          select(name="puntaje")
+            option(value="1") 1
+            option(value="2") 2
+            option(value="3") 3
+            option(value="4") 4
+            option(value="5") 5
 
-        br
+          br
 
-        button(type="submit") Valorar
+          button(type="submit") Valorar
 
-      p Promedio: #{imagen.valoraciones.promedio}
+        p Promedio: #{imagen.valoraciones.promedio}
 
-      p Cantidad: #{imagen.valoraciones.cantidad}
+        p Cantidad: #{imagen.valoraciones.cantidad}
 
       hr
 
@@ -186,17 +187,10 @@ block contenido
     form(
       action=`/publicaciones/${publicacion.id}/imagenes`
       method="POST"
+      enctype="multipart/form-data"
     )
 
-      label Ruta de la imagen
-
-      br
-
-      input(
-        type="text"
-        name="ruta"
-        required
-      )
+      input(type="file" name="imagen" accept="image/*" required)
 
       br
       br

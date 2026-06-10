@@ -75,8 +75,9 @@ export async function getPublicacionesByUsuario(usuarioid) {
 export async function getPublicacionesPublicas() {
 
     const consulta = `
-        SELECT *
-        FROM publicaciones
+        SELECT p.*, u.nombre, u.apellido
+        FROM publicaciones p
+        JOIN usuarios u ON p.usuarioid = u.id
     `;
 
     const resultado =

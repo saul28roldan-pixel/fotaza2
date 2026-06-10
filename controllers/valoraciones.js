@@ -14,9 +14,13 @@ export async function postValoracion(
 ) {
 
   
+ if (!req.session.usuario) {
+        return res.redirect("/login");
+    }
 
     const usuarioid =
         req.session.usuario.id;
+    
 
     const imagenid =
         req.params.id;
