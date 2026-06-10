@@ -23,7 +23,9 @@ import {
     getAllEtiquetas,
     saveEtiquetaPublicacion
 } from "../models/etiquetas.js";
-
+import {
+    getColeccionesByUsuario
+} from "../models/colecciones.js";
 
 export async function getNuevaPublicacion(req, res) {
    
@@ -67,18 +69,23 @@ const etiquetas = req.body.etiquetas;
 
 export async function getPublicaciones(req, res) {
 
-    const publicaciones =
-        await getAllPublicaciones();
+    const publicaciones = await getAllPublicaciones();
 
-      res.render(
+    let colecciones = [];
+    if (req.session.usuario) {
+        colecciones = await getColeccionesByUsuario(
+            req.session.usuario.id
+        );
+    }
+
+    res.render(
         "publicaciones/lista",
         {
             publicaciones,
-            usuarioLogueado:
-                req.session.usuario
+            usuarioLogueado: req.session.usuario,
+            colecciones
         }
     );
-
 }
 
 

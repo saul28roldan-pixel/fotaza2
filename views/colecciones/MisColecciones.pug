@@ -1,0 +1,17 @@
+extends ../layout
+
+block contenido
+    h1 #{coleccion.nombre}
+
+    hr
+
+    h2 Publicaciones de esta colección
+
+    if publicaciones && publicaciones.length > 0
+        ul
+            each pub in publicaciones
+                li
+                    a(href="/publicaciones/" + pub.id)
+                        | #{pub.titulo}
+    else
+        p Esta colección no tiene publicaciones todavía.

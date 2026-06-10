@@ -4,7 +4,7 @@ import { getUsuarioById } from "../models/usuario.js";
 import { getImagenById } from "../models/imagenes.js";
 import { getPublicacionById } from "../models/publicaciones.js";
 
-// Botón "me interesa"
+
 export async function postMeInteresa(req, res) {
     if (!req.session.usuario) {
         return res.redirect("/login");

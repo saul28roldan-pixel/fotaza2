@@ -10,29 +10,10 @@ import {
 
 const router = express.Router();
 
-router.get(
-    "/crear",
-    formCrearColeccion
-);
-
-router.post(
-    "/crear",
-    saveColeccion
-);
-
-router.get(
-    "/",
-    getMisColecciones
-);
-
-router.get(
-    "/:id",
-    getColeccion
-);
-
-router.post(
-    "/agregar",
-    addPublicacion
-);
+router.get("/colecciones", getMisColecciones);
+router.get("/colecciones/crear", formCrearColeccion);  
+router.post("/colecciones/crear", saveColeccion);
+router.post("/colecciones/agregar", addPublicacion);
+router.get("/colecciones/:id", getColeccion);         
 
 export default router;

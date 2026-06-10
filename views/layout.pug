@@ -29,6 +29,12 @@ html
             a(href="/buscador")
                 button Buscador
 
+            a(href="/colecciones")
+                button Mis colecciones
+
+            a(href="/colecciones/crear")
+                button Crear colección
+
             if usuarioLogueado && usuarioLogueado.rol == "validador"
                 a(href="/validacion")
                     button Validar publicaciones

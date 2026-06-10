@@ -1,6 +1,6 @@
 import pool from "../db/conexion.js";
 
-// Guardar comentario
+
 export async function saveComentario(comentario) {
 
     const consulta = `
@@ -15,7 +15,7 @@ export async function saveComentario(comentario) {
     ]);
 }
 
-// Traer comentarios de una imagen
+
 export async function getComentariosByImagen(imagenid) {
 
     const consulta = `

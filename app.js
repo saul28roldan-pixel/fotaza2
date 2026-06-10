@@ -12,6 +12,8 @@ import denunciasRouter  from "./routes/denuncia.js";
 import validorRouter from "./routes/validor.js";
 import mensajesRouter from "./routes/mensajes.js";
 
+import coleccionesRouter
+from "./routes/colecciones.js";
 
 
 dotenv.config();
@@ -22,6 +24,7 @@ const PORT = process.env.PORT;
 
 
 app.set("view engine", "pug");
+
 
 
 app.use(express.urlencoded({ extended: true }));
@@ -36,6 +39,8 @@ app.use(
         saveUninitialized: false
     })
 );
+
+app.use( coleccionesRouter);
 app.use(mensajesRouter);
 app.use(publicacionesRouter);
 app.use(usuariosRouter);

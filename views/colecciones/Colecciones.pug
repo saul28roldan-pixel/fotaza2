@@ -1,0 +1,18 @@
+extends ../layout
+
+block contenido
+    h1 Mis colecciones
+
+    a(href="/colecciones/crear")
+        button Nueva colección
+
+    hr
+
+    if colecciones && colecciones.length > 0
+        ul
+            each coleccion in colecciones
+                li
+                    a(href="/colecciones/" + coleccion.id)
+                        | #{coleccion.nombre}
+    else
+        p No tenés colecciones todavía.

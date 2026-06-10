@@ -13,6 +13,12 @@ block contenido
         a(href=`/publicaciones/${publicacion.id}`)
             button Ver
 
-        hr
+        if usuarioLogueado && colecciones && colecciones.length > 0
+            form(action="/colecciones/agregar" method="POST")
+                input(type="hidden" name="publicacionid" value=publicacion.id)
+                select(name="coleccionid")
+                    each col in colecciones
+                        option(value=col.id) #{col.nombre}
+                button(type="submit") Agregar a colección
 
-    
+        hr
