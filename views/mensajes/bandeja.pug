@@ -1,0 +1,13 @@
+extends ../layout
+
+block contenido
+
+    h1 Mis mensajes
+
+    if conversaciones.length > 0
+        each c in conversaciones
+            hr
+            a(href=`/mensajes/${c.otrousuarioid}`)
+                button Ver conversación con usuario #{c.otrousuarioid}
+    else
+        p No tenés mensajes todavía

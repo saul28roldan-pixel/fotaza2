@@ -1,4 +1,4 @@
-import { saveMensaje, getMensajesBetweenUsers } from "../models/mensajes.js";
+import { saveMensaje, getMensajesBetweenUsers ,getConversaciones} from "../models/mensajes.js";
 import { saveNotificacion } from "../models/notificaciones.js";
 import { getUsuarioById } from "../models/usuario.js";
 import { getImagenById } from "../models/imagenes.js";
@@ -45,4 +45,16 @@ export async function postMensaje(req, res) {
         texto: req.body.texto
     });
     res.redirect(`/mensajes/${req.params.id}`);
+}
+export async function getBandeja(req, res) {
+    if (!req.session.usuario) {
+        return res.redirect("/login");
+    }
+    const conversaciones = await getConversaciones(
+        req.session.usuario.id
+    );
+    res.render("mensajes/bandeja", {
+        conversaciones,
+        usuarioLogueado: req.session.usuario
+    });
 }
