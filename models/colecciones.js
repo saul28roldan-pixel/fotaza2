@@ -58,3 +58,10 @@ export async function getColeccionById(id) {
 
     return result.rows[0];
 }
+export async function deleteColeccionesPublicacionesByPublicacion(publicacionid) {
+    const query = `
+        DELETE FROM colecciones_publicaciones
+        WHERE publicacionid = $1
+    `;
+    await pool.query(query, [publicacionid]);
+}

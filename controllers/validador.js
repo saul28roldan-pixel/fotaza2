@@ -17,7 +17,9 @@ import {
 
 
 import { deleteImagenesByPublicacion } from "../models/imagenes.js";
-
+import {
+    deleteColeccionesPublicacionesByPublicacion
+} from "../models/colecciones.js";
 import { deleteEtiquetasByPublicacion } from "../models/etiquetas.js";
 
 import {
@@ -98,6 +100,10 @@ export async function postBajaPublicacion(
 await deleteEtiquetasByPublicacion(
     publicacion.id
 );
+await deleteColeccionesPublicacionesByPublicacion(
+    publicacion.id
+);
+
     await deletePublicacion(
         publicacion.id
     );
