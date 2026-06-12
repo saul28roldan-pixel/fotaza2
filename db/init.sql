@@ -1,11 +1,29 @@
---
--- PostgreSQL database dump
---
+DROP TABLE IF EXISTS colecciones_publicaciones CASCADE;
+DROP TABLE IF EXISTS colecciones CASCADE;
+DROP TABLE IF EXISTS comentarios CASCADE;
+DROP TABLE IF EXISTS denuncias CASCADE;
+DROP TABLE IF EXISTS etiquetas CASCADE;
+DROP TABLE IF EXISTS imagenes CASCADE;
+DROP TABLE IF EXISTS mensajes CASCADE;
+DROP TABLE IF EXISTS notificaciones CASCADE;
+DROP TABLE IF EXISTS publicaciones_etiquetas CASCADE;
+DROP TABLE IF EXISTS publicaciones CASCADE;
+DROP TABLE IF EXISTS seguidores CASCADE;
+DROP TABLE IF EXISTS valoraciones CASCADE;
+DROP TABLE IF EXISTS usuarios CASCADE;
 
-
-
--- Dumped from database version 18.3
--- Dumped by pg_dump version 18.3
+DROP SEQUENCE IF EXISTS colecciones_id_seq CASCADE;
+DROP SEQUENCE IF EXISTS comentarios_id_seq CASCADE;
+DROP SEQUENCE IF EXISTS denuncias_id_seq CASCADE;
+DROP SEQUENCE IF EXISTS etiquetas_id_seq CASCADE;
+DROP SEQUENCE IF EXISTS imagenes_id_seq CASCADE;
+DROP SEQUENCE IF EXISTS mensajes_id_seq CASCADE;
+DROP SEQUENCE IF EXISTS notificaciones_id_seq CASCADE;
+DROP SEQUENCE IF EXISTS publicaciones_id_seq CASCADE;
+DROP SEQUENCE IF EXISTS publicaciones_etiquetas_id_seq CASCADE;
+DROP SEQUENCE IF EXISTS seguidores_id_seq CASCADE;
+DROP SEQUENCE IF EXISTS usuarios_id_seq CASCADE;
+DROP SEQUENCE IF EXISTS valoraciones_id_seq CASCADE;
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -812,48 +830,25 @@ ALTER TABLE ONLY public.valoraciones
 
 
 
+INSERT INTO public.usuarios
+(nombre, apellido, email, contrasena, rol, publicacionesbajadas, activo)
+VALUES
+('Juan', 'Pérez', 'juan@fotaza.com', 'juan123', 'usuario', 0, true),
 
--- DATOS DE PRUEBA
--- usuario123 / validador123 (hasheadas con bcrypt)
+('María', 'González', 'maria@fotaza.com', 'maria123', 'usuario', 0, true),
 
-INSERT INTO public.usuarios (nombre, apellido, email, contrasena, rol, publicacionesbajadas, activo) VALUES
-('Juan', 'Pérez', 'juan@fotaza.com', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'usuario', 0, true),
-('María', 'González', 'maria@fotaza.com', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'usuario', 0, true),
-('Carlos', 'López', 'carlos@fotaza.com', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'usuario', 0, true),
-('Admin', 'Validador', 'validador@fotaza.com', '$2b$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'validador', 0, true);
+('Carlos', 'López', 'carlos@fotaza.com', 'carlos123', 'usuario', 0, true),
 
-INSERT INTO public.etiquetas (nombre) VALUES
-('Naturaleza'), ('Animales'), ('Paisajes'), ('Retratos'),
-('Arquitectura'), ('Deportes'), ('Comida'), ('Viajes');
+('Admin', 'Validador', 'validador@fotaza.com', 'admin123', 'validador', 0, true),
 
-INSERT INTO public.publicaciones (titulo, descripcion, usuarioid) VALUES
-('Mi perro en el parque', 'Fotos de mi perro jugando en el parque', 1),
-('Atardecer en la playa', 'Un hermoso atardecer que capturé', 1),
-('Gato durmiendo', 'Mi gato en sus lugares favoritos', 2);
+('Saul Salvador', 'Roldan Mendoza', 'saul28roldan@gmail.com', '123', 'validador', 0, true);
 
-INSERT INTO public.imagenes (ruta, publicacionid) VALUES
-('/imagenes/perrito.jpg', 1),
-('/imagenes/paisaje.png', 2),
-('/imagenes/homero.jpg', 3);
-
-INSERT INTO public.publicaciones_etiquetas (publicacionid, etiquetaid) VALUES
-(1, 2), (2, 3), (3, 2);
-
-INSERT INTO public.seguidores (seguidorid, seguidoid) VALUES
-(1, 2), (2, 1);
-
-INSERT INTO public.comentarios (texto, usuarioid, imagenid) VALUES
-('Qué hermoso perro!', 2, 1),
-('Precioso atardecer', 1, 2);
-
-INSERT INTO public.valoraciones (puntaje, usuarioid, imagenid) VALUES
-(5, 2, 1), (4, 1, 2);
-
-SELECT setval('public.usuarios_id_seq', (SELECT MAX(id) FROM public.usuarios));
-SELECT setval('public.publicaciones_id_seq', (SELECT MAX(id) FROM public.publicaciones));
-SELECT setval('public.imagenes_id_seq', (SELECT MAX(id) FROM public.imagenes));
-SELECT setval('public.etiquetas_id_seq', (SELECT MAX(id) FROM public.etiquetas));
-SELECT setval('public.publicaciones_etiquetas_id_seq', (SELECT MAX(id) FROM public.publicaciones_etiquetas));
-SELECT setval('public.comentarios_id_seq', (SELECT MAX(id) FROM public.comentarios));
-SELECT setval('public.valoraciones_id_seq', (SELECT MAX(id) FROM public.valoraciones));
-SELECT setval('public.seguidores_id_seq', (SELECT MAX(id) FROM public.seguidores));
+INSERT INTO public.etiquetas (id, nombre) VALUES
+(1, 'Naturaleza'),
+(2, 'Animales'),
+(3, 'Paisajes'),
+(4, 'Retratos'),
+(5, 'Arquitectura'),
+(6, 'Deportes'),
+(7, 'Comida'),
+(8, 'Viajes');

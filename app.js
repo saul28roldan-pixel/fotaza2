@@ -52,9 +52,12 @@ app.use(denunciasRouter);
 app.use("/", validorRouter);
 
 app.get("/", (req, res) => {
+    
+
     if (req.session.usuario) {
         return res.redirect("/publicaciones");
     }
+
     res.render("inicio");
 });
 
