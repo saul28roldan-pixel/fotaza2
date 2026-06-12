@@ -10,12 +10,14 @@ export function getLogin(req, res) {
 
 export async function postRegistro(req, res) {
     try {
-        const nuevoUsuario = {
-            nombre: req.body.nombre,
-            apellido: req.body.apellido,
-            email: req.body.email,
-            contrasena: req.body.contrasena
-        };
+        const { nombre, apellido, email, contrasena } = req.body;
+
+        if (!nombre || !apellido || !email || !contrasena) {
+            req.session.error = "Por favor completá todos los campos.";
+            return res.redirect("/registro");
+        }
+
+        const nuevoUsuario = { nombre, apellido, email, contrasena };
 
         await saveOneUsuario(nuevoUsuario);
 
@@ -31,6 +33,11 @@ export async function postLogin(req, res) {
     try {
         const email = req.body.email;
         const contrasena = req.body.contrasena;
+
+        if (!email || !contrasena) {
+            req.session.error = "Por favor completá todos los campos.";
+            return res.redirect("/login");
+        }
 
         const usuario = await getUsuarioByEmail(email);
 

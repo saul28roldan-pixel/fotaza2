@@ -2,6 +2,9 @@ extends ../layout
 
 block contenido
 
+    if usuarioLogueado
+        p Hola, #{usuarioLogueado.nombre} #{usuarioLogueado.apellido}
+
     h1 Publicaciones de la comunidad
 
     each publicacion in publicaciones
@@ -20,5 +23,3 @@ block contenido
                     each col in colecciones
                         option(value=col.id) #{col.nombre}
                 button(type="submit") Agregar a colección
-
-        hr

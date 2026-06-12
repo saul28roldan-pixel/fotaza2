@@ -1,50 +1,36 @@
 html
     head
         meta(charset="UTF-8")
-        title Fotaza
-
-        link(
-            rel="stylesheet"
-            href="/css/estilos.css"
-        )
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        title Fotazza
+        link(rel="stylesheet" href="/css/estilos.css")
 
     body
 
         nav
+            a(href="/")
+                button Inicio
+            a(href="/mis-publicaciones")
+                button Mis publicaciones
+            a(href="/publicaciones/nueva")
+                button Nueva publicación
+            a(href="/buscador")
+                button Explorar
+            a(href="/notificaciones")
+                button Notificaciones
+            a(href="/colecciones")
+                button Colecciones
+            a(href="/mensajes")
+                button Mensajes
+            if usuarioLogueado && usuarioLogueado.rol == "validador"
+                a(href="/validacion")
+                    button Validar
             a(href="/logout")
                 button Cerrar sesión
 
-            a(href="/")
-                button Volver
+        main
 
-            a(href="/mis-publicaciones")
-                button Mis publicaciones
+            if error
+                p.error= error
 
-            a(href="/publicaciones/nueva")
-                button Nueva publicación
-
-            a(href="/notificaciones")
-                button Notificaciones
-
-            a(href="/buscador")
-                button Buscador
-
-            a(href="/colecciones")
-                button Mis colecciones
-
-            a(href="/colecciones/crear")
-                button Crear colección
-
-            a(href="/mensajes")
-                button Mensajes
-
-            if usuarioLogueado && usuarioLogueado.rol == "validador"
-                a(href="/validacion")
-                    button Validar publicaciones
-
-        hr
-
-        if error
-            p.error= error
-
-        block contenido
+            block contenido

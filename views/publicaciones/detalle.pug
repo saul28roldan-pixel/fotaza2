@@ -2,214 +2,82 @@ extends ../layout
 
 block contenido
 
-  h1= publicacion.titulo
+    h1= publicacion.titulo
+    p= publicacion.descripcion
+    p Autor: #{publicacion.nombre} #{publicacion.apellido}
 
-  p= publicacion.descripcion
+    hr
 
-  p Autor: #{publicacion.nombre} #{publicacion.apellido}
+    h2 Imágenes
 
-  hr
+    if imagenes && imagenes.length > 0
+        each imagen in imagenes
 
-  h2 Imágenes
+            img(src=imagen.ruta alt="Imagen de la publicación" width="500")
 
-  if imagenes && imagenes.length > 0
+            hr
 
-    each imagen in imagenes
+            h4 Comentarios
 
-      img(
-        src=imagen.ruta
-        alt="Imagen de la publicación"
-        width="500"
-      )
+            if imagen.comentarios.length > 0
+                each comentario in imagen.comentarios
+                    p #{comentario.nombre}: #{comentario.texto}
 
-      br
-      br
+                    if usuarioLogueado && usuarioLogueado.id != comentario.usuarioid
+                        form(action=`/comentarios/${comentario.id}/denunciar` method="POST")
+                            input(type="hidden" name="publicacionid" value=publicacion.id)
+                            input(type="text" name="motivo" placeholder="Motivo" required)
+                            textarea(name="descripcion" placeholder="Descripción" required)
+                            button(type="submit") Denunciar comentario
+            else
+                p Sin comentarios
 
-      hr
+            if usuarioLogueado && usuarioLogueado.id == publicacion.usuarioid
+                a(href=`/publicaciones/${publicacion.id}/denuncias-comentarios`)
+                    button Ver comentarios denunciados
 
-      h4 Comentarios
+            if usuarioLogueado && usuarioLogueado.id != publicacion.usuarioid
+                h4 Valorar imagen
+                form(action=`/imagenes/${imagen.id}/valorar` method="POST")
+                    select(name="puntaje")
+                        each n in [1,2,3,4,5]
+                            option(value=n)= n
+                    button(type="submit") Valorar
+                p Promedio: #{imagen.valoraciones.promedio}
+                p Cantidad: #{imagen.valoraciones.cantidad}
 
-      if imagen.comentarios.length > 0
+            hr
 
-        each comentario in imagen.comentarios
+            h4 Agregar comentario
+            form(action=`/imagenes/${imagen.id}/comentarios` method="POST")
+                textarea(name="texto" required)
+                button(type="submit") Comentar
 
-          p #{comentario.nombre}: #{comentario.texto}
+            if usuarioLogueado && usuarioLogueado.id != publicacion.usuarioid
+                hr
+                h4 Denunciar imagen
+                form(action=`/imagenes/${imagen.id}/denunciar` method="POST")
+                    input(type="hidden" name="publicacionid" value=publicacion.id)
+                    input(type="text" name="motivo" placeholder="Motivo" required)
+                    textarea(name="descripcion" placeholder="Descripción" required)
+                    button(type="submit") Denunciar
 
-          if usuarioLogueado && usuarioLogueado.id != comentario.usuarioid
+                form(action=`/imagenes/${imagen.id}/me-interesa` method="POST")
+                    button(type="submit") Me interesa
 
-            form(
-              action=`/comentarios/${comentario.id}/denunciar`
-              method="POST"
-            )
+            hr
 
-              input(
-                type="hidden"
-                name="publicacionid"
-                value=publicacion.id
-              )
+    else
+        p Esta publicación todavía no tiene imágenes.
 
-              input(
-                type="text"
-                name="motivo"
-                placeholder="Motivo"
-                required
-              )
+    if usuarioLogueado && usuarioLogueado.id == publicacion.usuarioid
+        h2 Agregar imagen
+        form(action=`/publicaciones/${publicacion.id}/imagenes` method="POST" enctype="multipart/form-data")
+            input(type="file" name="imagen" accept="image/*" required)
+            button(type="submit") Agregar imagen
 
-              br
-
-              textarea(
-                name="descripcion"
-                placeholder="Descripción"
-                required
-              )
-
-              br
-
-              button(type="submit") Denunciar comentario
-
-            br
-
-      else
-
-        p Sin comentarios
-
-      hr
-
-      if usuarioLogueado && usuarioLogueado.id == publicacion.usuarioid
-
-        a(href=`/publicaciones/${publicacion.id}/denuncias-comentarios`)
-          button Ver comentarios denunciados
-
-        br
-        br
-
-      if usuarioLogueado && usuarioLogueado.id != publicacion.usuarioid
-
-        h4 Valorar imagen
-
-        form(
-          action=`/imagenes/${imagen.id}/valorar`
-          method="POST"
-        )
-
-          select(name="puntaje")
-            option(value="1") 1
-            option(value="2") 2
-            option(value="3") 3
-            option(value="4") 4
-            option(value="5") 5
-
-          br
-
-          button(type="submit") Valorar
-
-        p Promedio: #{imagen.valoraciones.promedio}
-
-        p Cantidad: #{imagen.valoraciones.cantidad}
-
-      hr
-
-      h4 Agregar comentario
-
-      form(
-        action=`/imagenes/${imagen.id}/comentarios`
-        method="POST"
-      )
-
-        textarea(name="texto" required)
-
-        br
-        br
-
-        button(type="submit") Comentar
-
-      br
-
-      if usuarioLogueado && usuarioLogueado.id != publicacion.usuarioid
-
+    if usuarioLogueado && usuarioLogueado.id != publicacion.usuarioid
         hr
-
-        h4 Denunciar imagen
-
-        form(
-          action=`/imagenes/${imagen.id}/denunciar`
-          method="POST"
-        )
-
-          input(
-            type="hidden"
-            name="publicacionid"
-            value=publicacion.id
-          )
-
-          input(
-            type="text"
-            name="motivo"
-            placeholder="Motivo"
-            required
-          )
-
-          br
-          br
-
-          textarea(
-            name="descripcion"
-            placeholder="Descripción"
-            required
-          )
-
-          br
-          br
-
-          button(type="submit") Denunciar
-
-        hr
-
-        form(
-          action=`/imagenes/${imagen.id}/me-interesa`
-          method="POST"
-        )
-
-          button(type="submit") Me interesa
-
-      hr
-
-  else
-
-    p Esta publicación todavía no tiene imágenes.
-
-  hr
-
-  if usuarioLogueado && usuarioLogueado.id == publicacion.usuarioid
-
-    h2 Agregar imagen
-
-    form(
-      action=`/publicaciones/${publicacion.id}/imagenes`
-      method="POST"
-      enctype="multipart/form-data"
-    )
-
-      input(type="file" name="imagen" accept="image/*" required)
-
-      br
-      br
-
-      button(type="submit") Agregar imagen
-
-  hr
-
-  if usuarioLogueado && usuarioLogueado.id != publicacion.usuarioid
-
-    form(
-      action=`/usuarios/${publicacion.usuarioid}/seguir`
-      method="POST"
-    )
-
-      input(
-        type="hidden"
-        name="publicacionid"
-        value=publicacion.id
-      )
-
-      button(type="submit") Seguir usuario
+        form(action=`/usuarios/${publicacion.usuarioid}/seguir` method="POST")
+            input(type="hidden" name="publicacionid" value=publicacion.id)
+            button(type="submit") Seguir usuario

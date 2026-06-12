@@ -1,24 +1,18 @@
-link(
-  rel="stylesheet"
-  href="/css/estilos.css"
-)
+link(rel="stylesheet" href="/css/estilos.css")
+
 
 
 h1 Login
 
+if error
+    p.error= error
+
 form(action="/login" method="POST")
 
     label Email
-    input(type="email" name="email")
-
-    br
-    br
+    input(type="email" name="email" required)
 
     label Contraseña
-    input(type="password" name="contrasena")
+    input(type="password" name="contrasena" required)
 
-    br
-    br
-
-    button(type="submit")
-        Ingresar
+    button(type="submit") Ingresar

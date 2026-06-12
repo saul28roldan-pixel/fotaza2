@@ -1,25 +1,15 @@
-link(
-  rel="stylesheet"
-  href="/css/estilos.css"
-)
+link(rel="stylesheet" href="/css/estilos.css")
 
-h1 Fotaza
+div.inicio-wrapper
 
-p Comunidad para compartir fotografías
+    h1 Fotazza
 
-br
+    p Comunidad para compartir fotografías
 
-a(href="/login")
-  button Iniciar sesión
-
-br
-br
-
-a(href="/registro")
-  button Registrarse
-
-br
-br
-
-a(href="/explorar")
-  button Ver contenido público
+    div.inicio-botones
+        a(href="/login")
+            button(style="width:auto;") Iniciar sesión
+        a(href="/registro")
+            button(style="width:auto;") Registrarse
+        a(href="/explorar")
+            button(style="width:auto;") Ver contenido público

@@ -5,27 +5,14 @@ block contenido
     h1 Notificaciones
 
     if notificaciones.length > 0
-
         each n in notificaciones
-
             hr
-
-            p #{n.mensaje}
-
-            p #{n.fecha}
-
+            p= n.mensaje
+            p= n.fecha
             if !n.leida
-
-                form(
-                    action=`/notificaciones/leer/${n.id}`
-                    method="POST"
-                )
-
-             
-                    button Marcar como leída
+                form(action=`/notificaciones/leer/${n.id}` method="POST")
+                    button(type="submit" style="width:auto;") Marcar como leída
             else
-
                 p Leída
     else
-
-        p No tienes notificaciones
+        p No tenés notificaciones

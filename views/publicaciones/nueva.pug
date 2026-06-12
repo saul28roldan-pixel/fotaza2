@@ -20,14 +20,15 @@ block contenido
 
         label Etiquetas
         br
+        br
         if etiquetas && etiquetas.length > 0
             each etiqueta in etiquetas
-                input(type="checkbox" name="etiquetas" value=etiqueta.id)
-                |  #{etiqueta.nombre}
-                br
+                div
+                    input(type="checkbox" name="etiquetas" value=etiqueta.id)
+                    |  #{etiqueta.nombre}
         else
             p No hay etiquetas disponibles
 
         br
 
-        button(type="submit") Publicar
+        button(type="submit" style="width: auto;") Publicar
