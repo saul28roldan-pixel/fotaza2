@@ -17,7 +17,7 @@ async function init() {
   try {
     await client.connect();
     console.log('✔ Conectado a PostgreSQL...');
-   const sql = readFileSync('./db/init.sql', 'utf16le');
+   const sql = readFileSync('./db/init.sql', 'utf8');
     await client.query(sql);
     console.log('✔ Base de datos inicializada correctamente.');
   } catch (err) {
