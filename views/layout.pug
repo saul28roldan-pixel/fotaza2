@@ -34,12 +34,17 @@ html
 
             a(href="/colecciones/crear")
                 button Crear colección
+
             a(href="/mensajes")
                 button Mensajes
+
             if usuarioLogueado && usuarioLogueado.rol == "validador"
                 a(href="/validacion")
                     button Validar publicaciones
-        
+
         hr
+
+        if error
+            p.error= error
 
         block contenido

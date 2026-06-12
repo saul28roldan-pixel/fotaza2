@@ -1,59 +1,59 @@
-import { saveOneUsuario,getUsuarioByEmail } from "../models/usuario.js";
+import { saveOneUsuario, getUsuarioByEmail } from "../models/usuario.js";
 
 export function getRegistro(req, res) {
-
     res.render("usuario/registro");
-
 }
+
 export function getLogin(req, res) {
-
     res.render("usuario/login");
-
 }
+
 export async function postRegistro(req, res) {
+    try {
+        const nuevoUsuario = {
+            nombre: req.body.nombre,
+            apellido: req.body.apellido,
+            email: req.body.email,
+            contrasena: req.body.contrasena
+        };
 
-    const nuevoUsuario = {
+        await saveOneUsuario(nuevoUsuario);
 
-        nombre: req.body.nombre,
-        apellido: req.body.apellido,
-        email: req.body.email,
-        contrasena: req.body.contrasena
-
-    };
-
-    await saveOneUsuario(nuevoUsuario);
-
-   res.redirect("/login");
-
+        res.redirect("/login");
+    } catch (error) {
+        console.error(error);
+        req.session.error = "Error al registrarse. Es posible que el email ya esté en uso.";
+        res.redirect("/registro");
+    }
 }
+
 export async function postLogin(req, res) {
+    try {
+        const email = req.body.email;
+        const contrasena = req.body.contrasena;
 
-    const email = req.body.email;
-    const contrasena = req.body.contrasena;
+        const usuario = await getUsuarioByEmail(email);
 
-    const usuario = await getUsuarioByEmail(email);
- 
+        if (!usuario) {
+            req.session.error = "Usuario no encontrado.";
+            return res.redirect("/login");
+        }
 
+        if (usuario.contrasena !== contrasena) {
+            req.session.error = "Contraseña incorrecta.";
+            return res.redirect("/login");
+        }
 
-    if (!usuario) {
+        if (!usuario.activo) {
+            req.session.error = "Tu cuenta ha sido inactivada.";
+            return res.redirect("/login");
+        }
 
-        return res.send("Usuario no encontrado");
-
+        req.session.usuario = usuario;
+        res.redirect("/publicaciones");
+    } catch (error) {
+        console.error(error);
+        req.session.error = "Error al iniciar sesión. Intentá de nuevo.";
+        res.redirect("/login");
     }
-
-    if (usuario.contrasena !== contrasena) {
-
-        return res.send("Contraseña incorrecta");
-
-    }
-if (!usuario.activo) {
-
-    return res.send(
-        "Tu cuenta ha sido inactivada"
-    );
-    }
-   req.session.usuario = usuario;
-    
-res.redirect("/publicaciones");
-
 }

@@ -1,27 +1,15 @@
-import { Router } from "express";
 import express from "express";
 import {
     getValidacion,
     postDesestimar,
-    postBajaPublicacion
+    postBajaPublicacion,
+    esValidador
 } from "../controllers/validador.js";
 
 const router = express.Router();
 
+router.get("/validacion", esValidador, getValidacion);
+router.post("/validacion/desestimar/:id", esValidador, postDesestimar);
+router.post("/validacion/baja/:id", esValidador, postBajaPublicacion);
 
-
-router.get(
-    "/validacion",
-    getValidacion
-);
-
-router.post(
-    "/validacion/desestimar/:id",
-    postDesestimar
-);
-
-router.post(
-    "/validacion/baja/:id",
-    postBajaPublicacion
-);
 export default router;

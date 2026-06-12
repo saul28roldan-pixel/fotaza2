@@ -1,40 +1,32 @@
+import { existeDenuncia, saveDenuncia } from "../models/denuncia.js";
 
+export async function postDenuncia(req, res) {
+    if (!req.session.usuario) {
+        return res.redirect("/login");
+    }
 
-import { existeDenuncia,saveDenuncia } from "../models/denuncia.js";
-
-import { saveComentario } from "../models/comentarios.js";
-
-export async function postDenuncia(
-    req,
-    res
-) {
-
-    const yaDenuncio =
-        await existeDenuncia(
+    try {
+        const yaDenuncio = await existeDenuncia(
             req.session.usuario.id,
             req.params.id
         );
 
-    if (yaDenuncio) {
+        if (yaDenuncio) {
+            req.session.error = "Ya denunciaste esta imagen.";
+            return res.redirect(`/publicaciones/${req.body.publicacionid}`);
+        }
 
-        return res.send(
-            "Ya denunciaste esta imagen"
-        );
+        await saveDenuncia({
+            usuarioid: req.session.usuario.id,
+            imagenid: req.params.id,
+            motivo: req.body.motivo,
+            descripcion: req.body.descripcion
+        });
 
+        res.redirect(`/publicaciones/${req.body.publicacionid}`);
+    } catch (error) {
+        console.error(error);
+        req.session.error = "Error al enviar la denuncia. Intentá de nuevo.";
+        res.redirect(`/publicaciones/${req.body.publicacionid}`);
     }
-await saveDenuncia({
-    usuarioid: req.session.usuario.id,
-    imagenid: req.params.id,
-    motivo: req.body.motivo,
-    descripcion: req.body.descripcion
-});
-
-
-
-
-res.redirect(
-    `/publicaciones/${req.body.publicacionid}`
-);
-   
-
 }
