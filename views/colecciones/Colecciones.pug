@@ -1,7 +1,8 @@
 extends ../layout
 
 block contenido
-    h1 Mis colecciones
+
+    h1 Colecciones de #{usuarioLogueado.nombre}
 
     a(href="/colecciones/crear")
         button Nueva colección
@@ -9,10 +10,18 @@ block contenido
     hr
 
     if colecciones && colecciones.length > 0
-        ul
-            each coleccion in colecciones
-                li
-                    a(href="/colecciones/" + coleccion.id)
-                        | #{coleccion.nombre}
+
+        each coleccion in colecciones
+
+            .bloque2
+
+                h3= coleccion.nombre
+
+                a(href=`/colecciones/${coleccion.id}`)
+                    button Ver colección
+
+            hr
+
     else
+
         p No tenés colecciones todavía.

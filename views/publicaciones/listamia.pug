@@ -2,28 +2,106 @@ extends ../layout
 
 block contenido
 
-    h3 Seguidores: #{cantidadSeguidores}
 
-    h3 Seguidos: #{cantidadSeguidos}
+    .card
 
-    a(href="/mis-seguidores")
-        button Ver mis seguidores
 
-    a(href="/mis-seguidos")
-        button Ver a quién sigo
+        h1 Mi perfil
 
-    br
-    br
+
+
+        .estadisticas
+
+
+            .estadistica
+
+                h2= cantidadSeguidores
+
+                p Seguidores
+
+
+
+            .estadistica
+
+                h2= cantidadSeguidos
+
+                p Seguidos
+
+
+
+
+
+        .acciones-perfil
+
+
+            a(href="/mis-seguidores")
+
+                button
+                    | Ver mis seguidores
+
+
+
+            a(href="/mis-seguidos")
+
+                button
+                    | Ver seguidos
+
+
+
+
+
+
+    hr
+
+
+
+
 
     h1 Mis publicaciones
 
-    each publicacion in publicaciones
 
-        h3= publicacion.titulo
 
-        p= publicacion.descripcion
 
-        a(href=`/publicaciones/${publicacion.id}`)
-            button Ver
 
-        hr
+    if publicaciones.length > 0
+
+
+
+        each publicacion in publicaciones
+
+
+
+            .card
+
+
+                .card-header
+
+
+                    h3= publicacion.titulo
+
+
+
+                    if publicacion.descripcion
+
+                        p= publicacion.descripcion
+
+
+
+
+                .acciones
+
+
+                    a(href=`/publicaciones/${publicacion.id}`)
+
+                        button
+                            | Ver publicación
+
+
+
+
+
+    else
+
+
+
+        p Todavía no publicaste nada.

@@ -8,14 +8,19 @@ block contenido
 
         each publicacion in publicaciones
 
-            hr
+            .card
 
-            h3= publicacion.titulo
+                .card-header
 
-            p= publicacion.descripcion
+                    h3= publicacion.titulo
 
-            a(href=`/publicaciones/${publicacion.id}`)
-                button Ver detalle
+                    if publicacion.descripcion
+                        p= publicacion.descripcion
+
+                .acciones
+
+                    a(href=`/publicaciones/${publicacion.id}`)
+                        button Ver detalle
 
     else
 

@@ -8,7 +8,7 @@ html
     body
 
         nav
-            a(href="/")
+            a(href="/publicaciones")
                 button Inicio
             a(href="/mis-publicaciones")
                 button Mis publicaciones
@@ -25,6 +25,7 @@ html
             if usuarioLogueado && usuarioLogueado.rol == "validador"
                 a(href="/validacion")
                     button Validar
+            a(href="/mejor-valoradas") Mejor valoradas
             a(href="/logout")
                 button Cerrar sesión
 

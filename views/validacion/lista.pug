@@ -1,25 +1,57 @@
 extends ../layout
+
 block contenido
 
-  a(href="/publicaciones")
-    button Volver
+    .card
 
-  h1 Publicaciones denunciadas
+        .card-header
 
-  each publicacion in publicaciones
+            h1 Publicaciones denunciadas
 
-    h3= publicacion.titulo
+            p Revisá las publicaciones reportadas por la comunidad.
 
-    form(
-      action=`/validacion/baja/${publicacion.id}`
-      method="POST"
-    )
-      button Dar de baja
 
-    form(
-      action=`/validacion/desestimar/${publicacion.id}`
-      method="POST"
-    )
-      button Desestimar denuncias
+        .acciones
 
-    hr
+            a(href="/publicaciones")
+
+                button(type="button")
+                    | Volver
+
+
+    if publicaciones.length > 0
+
+        each publicacion in publicaciones
+
+            .card
+
+                .card-header
+
+                    h2= publicacion.titulo
+
+
+                .acciones
+
+                    form(
+                        action=`/validacion/baja/${publicacion.id}`
+                        method="POST"
+                    )
+
+                        button(type="submit")
+                            | Dar de baja
+
+
+                    form(
+                        action=`/validacion/desestimar/${publicacion.id}`
+                        method="POST"
+                    )
+
+                        button(type="submit")
+                            | Desestimar denuncias
+
+
+    else
+
+        .card
+
+            p No hay publicaciones denunciadas.

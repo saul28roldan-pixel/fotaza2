@@ -59,7 +59,7 @@ export async function postBajaPublicacion(req, res) {
 
         const usuario = await getUsuarioById(publicacion.usuarioid);
 
-        if (usuario.publicacionesbajadas >= 3) {
+        if (usuario.publicacionesbajadas >= 2) {
             await desactivarUsuario(usuario.id);
         }
 
@@ -78,3 +78,5 @@ export async function postBajaPublicacion(req, res) {
         res.redirect("/validacion");
     }
 }
+
+

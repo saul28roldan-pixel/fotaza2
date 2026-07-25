@@ -7,13 +7,14 @@ import {
     getColeccion,
     addPublicacion
 } from "../controllers/colecciones.js";
+import { estaLogueado } from "../middlewares/auth.js";
 
 const router = express.Router();
 
-router.get("/colecciones", getMisColecciones);
-router.get("/colecciones/crear", formCrearColeccion);  
-router.post("/colecciones/crear", saveColeccion);
-router.post("/colecciones/agregar", addPublicacion);
-router.get("/colecciones/:id", getColeccion);         
+router.get("/colecciones", estaLogueado, getMisColecciones);
+router.get("/colecciones/crear", estaLogueado, formCrearColeccion);
+router.post("/colecciones/crear", estaLogueado, saveColeccion);
+router.post("/colecciones/agregar", estaLogueado, addPublicacion);
+router.get("/colecciones/:id", estaLogueado, getColeccion);
 
 export default router;

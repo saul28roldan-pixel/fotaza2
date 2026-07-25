@@ -1,0 +1,40 @@
+extends ../layout
+
+block contenido
+
+    h1 #{usuario.nombre} #{usuario.apellido}
+
+    p #{usuario.email}
+
+    p
+        strong Seguidores:
+        | #{cantidadSeguidores} ·
+        strong Seguidos:
+        | #{cantidadSeguidos}
+
+    if usuarioLogueado && usuarioLogueado.id != usuario.id
+        if yaSigo
+            form(action=`/usuarios/${usuario.id}/dejar-de-seguir` method="POST")
+                input(type="hidden" name="volverA" value=`/usuarios/${usuario.id}`)
+                button(type="submit") Dejar de seguir
+        else
+            form(action=`/usuarios/${usuario.id}/seguir` method="POST")
+                input(type="hidden" name="volverA" value=`/usuarios/${usuario.id}`)
+                button(type="submit") Seguir
+
+    hr
+
+    h2 Publicaciones
+
+    if publicaciones && publicaciones.length > 0
+        each publicacion in publicaciones
+            h3= publicacion.titulo
+
+            p= publicacion.descripcion
+
+            a(href=`/publicaciones/${publicacion.id}`)
+                button Ver detalle
+
+            hr
+    else
+        p Este usuario todavía no tiene publicaciones.

@@ -70,3 +70,24 @@ export async function deleteValoracionesByPublicacion(
     );
 
 }
+
+
+export async function ordenarValoraciones() {
+
+    const consulta = `
+        SELECT
+            i.*,
+            ROUND(AVG(v.puntaje)::numeric, 2) AS promedio,
+            COUNT(v.id) AS cantidad_votos
+        FROM imagenes i
+        INNER JOIN valoraciones v
+            ON i.id = v.imagenid
+        GROUP BY i.id
+        HAVING COUNT(v.id) > 3
+        ORDER BY AVG(v.puntaje) DESC;
+    `;
+
+    const resultado = await pool.query(consulta);
+
+    return resultado.rows;
+}

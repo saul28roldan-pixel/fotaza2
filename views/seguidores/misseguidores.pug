@@ -1,24 +1,39 @@
-
 extends ../layout
 
 block contenido
 
-    h1 Mis seguidores
+    .card
+
+        .card-header
+
+            h1 Mis seguidores
+
+            p Usuarios que siguen tu perfil.
 
     if seguidores.length > 0
 
         each seguidor in seguidores
 
-            hr
+            .card
 
-            h3 #{seguidor.nombre} #{seguidor.apellido}
+                .card-header
 
-            p #{seguidor.email}
+                    h2 #{seguidor.nombre} #{seguidor.apellido}
 
-            a(href=`/usuarios/${seguidor.id}/publicaciones`)
-                button Ver publicaciones
+                    p= seguidor.email
+
+                .acciones
+
+                    a(href=`/usuarios/${seguidor.id}/publicaciones`)
+                        button(type="button")
+                            | Ver publicaciones
+
+                    a(href=`/usuarios/${seguidor.id}`)
+                        button(type="button")
+                            | Ver perfil
 
     else
 
-        p Todavía nadie te sigue.
-    
+        .card
+
+            p Todavía nadie te sigue.

@@ -15,11 +15,11 @@ export async function postDejarDeSeguir(req, res) {
     try {
         await dejarDeSeguir(req.session.usuario.id, req.params.id);
 
-        res.redirect("/mis-seguidos");
+        return res.redirect(req.body.volverA);
     } catch (error) {
         console.error(error);
         req.session.error = "Error al dejar de seguir al usuario.";
-        res.redirect("/mis-seguidos");
+       res.redirect(`/publicaciones/${req.body.volverA}`);
     }
 }
 
@@ -34,14 +34,14 @@ export async function postSeguirUsuario(req, res) {
 
         if (seguidorid == seguidoid) {
             req.session.error = "No podés seguirte a vos mismo.";
-            return res.redirect(`/publicaciones/${req.body.publicacionid}`);
+            return res.redirect(`/publicaciones/${req.body.volverA}`);
         }
 
         const yaExiste = await existeSeguimiento(seguidorid, seguidoid);
 
         if (yaExiste) {
             req.session.error = "Ya seguís a este usuario.";
-            return res.redirect(`/publicaciones/${req.body.publicacionid}`);
+            return res.redirect(`/publicaciones/${req.body.volverA}`);
         }
 
         await seguirUsuario(seguidorid, seguidoid);
@@ -51,11 +51,11 @@ export async function postSeguirUsuario(req, res) {
             mensaje: `${req.session.usuario.nombre} comenzó a seguirte`
         });
 
-        res.redirect(`/publicaciones/${req.body.publicacionid}`);
+       return res.redirect(req.body.volverA);
     } catch (error) {
         console.error(error);
         req.session.error = "Error al seguir al usuario. Intentá de nuevo.";
-        res.redirect(`/publicaciones/${req.body.publicacionid}`);
+        res.redirect(`/publicaciones/${req.body.volverA}`);
     }
 }
 
@@ -66,7 +66,6 @@ export async function getMisSeguidores(req, res) {
 
     try {
         const seguidores = await getSeguidores(req.session.usuario.id);
-
         res.render("seguidores/misseguidores", { seguidores });
     } catch (error) {
         console.error(error);
@@ -82,7 +81,6 @@ export async function getMisSeguidos(req, res) {
 
     try {
         const seguidos = await getSeguidos(req.session.usuario.id);
-
         res.render("seguidores/misseguidos", { seguidos });
     } catch (error) {
         console.error(error);

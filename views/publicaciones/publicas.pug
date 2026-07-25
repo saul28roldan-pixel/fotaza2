@@ -1,27 +1,19 @@
 extends ../layout
-
 block contenido
-
-    h1 Contenido Público
-
+    h1 Contenido público
     hr
-
     if publicaciones.length > 0
-
         each publicacion in publicaciones
-
-            h3= publicacion.titulo
-
-            if publicacion.descripcion
-                p= publicacion.descripcion
-
-            p Autor: #{publicacion.nombre} #{publicacion.apellido}
-
-            a(href=`/publicaciones/${publicacion.id}`)
-                button Ver publicación
-
-            hr
-
+            .card
+                .card-header
+                    h3= publicacion.titulo
+                    if publicacion.descripcion
+                        p= publicacion.descripcion
+                    p
+                        strong Autor:
+                        |  #{publicacion.nombre} #{publicacion.apellido}
+                .acciones
+                    a(href=`/publico/${publicacion.id}`)
+                        button Ver publicación
     else
-
         p No hay publicaciones públicas disponibles.

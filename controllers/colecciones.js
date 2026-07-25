@@ -7,17 +7,13 @@ import {
 } from "../models/colecciones.js";
 
 export async function formCrearColeccion(req, res) {
-    if (!req.session.usuario) {
-        return res.redirect("/login");
-    }
+   
 
     res.render("colecciones/CrearColeccion");
 }
 
 export async function saveColeccion(req, res) {
-    if (!req.session.usuario) {
-        return res.redirect("/login");
-    }
+   
 
     try {
         const usuarioid = req.session.usuario.id;
@@ -33,16 +29,14 @@ export async function saveColeccion(req, res) {
 }
 
 export async function getMisColecciones(req, res) {
-    if (!req.session.usuario) {
-        return res.redirect("/login");
-    }
+    
 
     try {
         const usuarioid = req.session.usuario.id;
 
         const colecciones = await getColeccionesByUsuario(usuarioid);
 
-        res.render("colecciones/Colecciones", { colecciones });
+        res.render("colecciones/Colecciones", { colecciones,usuarioLogueado: req.session.usuario });
     } catch (error) {
         console.error(error);
         req.session.error = "Error al cargar las colecciones.";

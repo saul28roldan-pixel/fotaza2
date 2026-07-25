@@ -5,9 +5,7 @@ import { getImagenById } from "../models/imagenes.js";
 import { getPublicacionById } from "../models/publicaciones.js";
 
 export async function postMeInteresa(req, res) {
-    if (!req.session.usuario) {
-        return res.redirect("/login");
-    }
+   
 
     try {
         const imagen = await getImagenById(req.params.id);
@@ -28,9 +26,7 @@ export async function postMeInteresa(req, res) {
 }
 
 export async function getConversacion(req, res) {
-    if (!req.session.usuario) {
-        return res.redirect("/login");
-    }
+   
 
     try {
         const mensajes = await getMensajesBetweenUsers(
@@ -57,9 +53,7 @@ export async function getConversacion(req, res) {
 }
 
 export async function postMensaje(req, res) {
-    if (!req.session.usuario) {
-        return res.redirect("/login");
-    }
+   
 
     try {
         await saveMensaje({
@@ -77,9 +71,7 @@ export async function postMensaje(req, res) {
 }
 
 export async function getBandeja(req, res) {
-    if (!req.session.usuario) {
-        return res.redirect("/login");
-    }
+   
 
     try {
         const conversaciones = await getConversaciones(req.session.usuario.id);

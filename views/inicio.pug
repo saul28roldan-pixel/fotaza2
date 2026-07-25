@@ -1,15 +1,24 @@
-link(rel="stylesheet" href="/css/estilos.css")
 
-div.inicio-wrapper
+html
+    head
+     link(rel="stylesheet" href="/css/estilos.css")
+    body
+       .inicio-wrapper
 
-    h1 Fotazza
+        h1 Fotaza
 
-    p Comunidad para compartir fotografías
+        p Comunidad para compartir fotografías, descubrir usuarios y mostrar tus mejores imágenes.
 
-    div.inicio-botones
-        a(href="/login")
-            button(style="width:auto;") Iniciar sesión
-        a(href="/registro")
-            button(style="width:auto;") Registrarse
-        a(href="/explorar")
-            button(style="width:auto;") Ver contenido público
+        .inicio-botones
+
+            a(href="/login")
+                button(type="button")
+                    | Iniciar sesión
+
+            a(href="/registro")
+                button(type="button")
+                    | Registrarse
+
+            a(href="/explorar")
+                button(type="button")
+                    | Ver contenido público

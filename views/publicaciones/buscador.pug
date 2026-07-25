@@ -2,40 +2,87 @@ extends ../layout
 
 block contenido
 
-    h1 Buscador
+    .card
 
-    form(action="/buscador" method="GET")
+        .card-header
 
-        label Título
-        br
-        input(type="text" name="titulo")
-        br
-        br
+            h1 Buscador
 
-        label Autor
-        br
-        input(type="text" name="autor")
-        br
-        br
+            p Buscá publicaciones por título, autor o etiqueta.
 
-        label Etiqueta
-        br
-        select(name="etiqueta")
-            option(value="") Todas
-            each etiqueta in etiquetas
-                option(value=etiqueta.nombre) #{etiqueta.nombre}
-        br
-        br
+        form(action="/buscador" method="GET" class="form-publicacion")
 
-        button(type="submit") Buscar
+            .form-grid
 
-    hr
+                div
+
+                    label(for="titulo") Título
+
+                    input(
+                        type="text"
+                        id="titulo"
+                        name="titulo"
+                    )
+
+                div
+
+                    label(for="autor") Autor
+
+                    input(
+                        type="text"
+                        id="autor"
+                        name="autor"
+                    )
+
+            div
+
+                label(for="etiqueta") Etiqueta
+
+                select(
+                    id="etiqueta"
+                    name="etiqueta"
+                )
+
+                    option(value="") Todas
+
+                    each etiqueta in etiquetas
+
+                        option(value=etiqueta.nombre)= etiqueta.nombre
+
+            button(type="submit")
+                | Buscar
 
     if publicaciones && publicaciones.length > 0
+
+        h2 Resultados
+
         each publicacion in publicaciones
-            h3 #{publicacion.titulo}
-            p #{publicacion.descripcion}
-            p Autor: #{publicacion.nombre} #{publicacion.apellido}
-            a(href=`/publicaciones/${publicacion.id}`)
-                button Ver publicación
-            hr
+
+            .card
+
+                .card-header
+
+                    h2= publicacion.titulo
+
+                    if publicacion.descripcion
+                        p= publicacion.descripcion
+
+                    p
+                        strong Autor:
+                        |  #{publicacion.nombre} #{publicacion.apellido}
+
+                .acciones
+
+                    a(href=`/publicaciones/${publicacion.id}`)
+                        button(type="button")
+                            | Ver publicación
+
+                    a(href=`/usuarios/${publicacion.usuarioid}`)
+                        button(type="button")
+                            | Ver perfil
+
+    else if publicaciones
+
+        .card
+
+            p No se encontraron publicaciones con esos criterios.

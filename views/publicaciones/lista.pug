@@ -2,24 +2,120 @@ extends ../layout
 
 block contenido
 
+
     if usuarioLogueado
-        p Hola, #{usuarioLogueado.nombre} #{usuarioLogueado.apellido}
+
+        p
+            | Hola, #{usuarioLogueado.nombre} #{usuarioLogueado.apellido}
+
+
 
     h1 Publicaciones de la comunidad
 
+
+
     each publicacion in publicaciones
 
-        h3= publicacion.titulo
 
-        p Autor: #{publicacion.nombre} #{publicacion.apellido}
+        .card
 
-        a(href=`/publicaciones/${publicacion.id}`)
-            button Ver
 
-        if usuarioLogueado && colecciones && colecciones.length > 0
-            form(action="/colecciones/agregar" method="POST")
-                input(type="hidden" name="publicacionid" value=publicacion.id)
-                select(name="coleccionid")
-                    each col in colecciones
-                        option(value=col.id) #{col.nombre}
-                button(type="submit") Agregar a colección
+            .card-header
+
+
+                h2= publicacion.titulo
+
+
+                p
+
+                    strong Autor:
+
+                    |  #{publicacion.nombre} #{publicacion.apellido}
+
+
+
+
+            .acciones
+
+
+                a(href=`/publicaciones/${publicacion.id}`)
+
+                    button
+                        | Ver publicación
+
+
+
+                a(href=`/usuarios/${publicacion.usuarioid}`)
+
+                    button
+                        | Ver perfil
+
+
+
+
+
+            if usuarioLogueado && colecciones && colecciones.length > 0
+
+
+                .coleccion
+
+
+                    h4 Agregar a colección
+
+
+                    form(
+                        action="/colecciones/agregar"
+                        method="POST"
+                    )
+
+
+                        input(
+                            type="hidden"
+                            name="publicacionid"
+                            value=publicacion.id
+                        )
+
+
+
+                        select(
+                            name="coleccionid"
+                        )
+
+
+                            each col in colecciones
+
+                                option(value=col.id)= col.nombre
+
+
+
+                        button(type="submit")
+
+                            | Agregar
+
+
+
+
+            hr
+
+
+
+
+
+    if etiquetas && etiquetas.length > 0
+
+
+        .etiquetas
+
+
+            h3 Etiquetas
+
+
+
+            each etiqueta in etiquetas
+
+
+                a.tag-link(
+                    href=`/publicaciones/etiqueta/${etiqueta.id}`
+                )
+
+                    = etiqueta.nombre

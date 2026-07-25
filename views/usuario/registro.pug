@@ -1,23 +1,66 @@
-link(rel="stylesheet" href="/css/estilos.css")
+
+html
+    head
+     link(rel="stylesheet" href="/css/estilos.css")
+    body
+
+     .card
+
+        .card-header
+
+            h1 Registro
+
+            p Creá tu cuenta en Fotaza y empezá a compartir fotografías.
 
 
+        form(
+            action="/registro"
+            method="POST"
+        )
 
-h1 Registro
+            label(for="nombre")
+                | Nombre
+
+            input(
+                type="text"
+                id="nombre"
+                name="nombre"
+                required
+            )
 
 
+            label(for="apellido")
+                | Apellido
 
-form(action="/registro" method="POST")
+            input(
+                type="text"
+                id="apellido"
+                name="apellido"
+                required
+            )
 
-    label Nombre
-    input(type="text" name="nombre" required)
 
-    label Apellido
-    input(type="text" name="apellido" required)
+            label(for="email")
+                | Email
 
-    label Email
-    input(type="email" name="email" required)
+            input(
+                type="email"
+                id="email"
+                name="email"
+                required
+            )
 
-    label Contraseña
-    input(type="password" name="contrasena" required)
 
-    button(type="submit") Registrarse
+            label(for="contrasena")
+                | Contraseña
+
+            input(
+                type="password"
+                id="contrasena"
+                name="contrasena"
+                required
+            )
+
+
+            button(type="submit")
+                | Registrarse

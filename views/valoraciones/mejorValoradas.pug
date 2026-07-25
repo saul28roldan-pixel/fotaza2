@@ -1,0 +1,31 @@
+extends ../layout
+
+block contenido
+
+    h1 Imágenes mejor valoradas
+
+    if imagenes.length === 0
+
+        p No hay imágenes con más de 3 valoraciones.
+
+    else
+
+        each imagen in imagenes
+
+            .tarjeta-imagen
+
+                img(
+                    src=`/imagenes/${imagen.id}`
+                    alt="Imagen"
+                    width="500"
+                )
+
+                p
+                    strong Promedio:
+                    | #{imagen.promedio} ⭐
+
+                p
+                    strong Cantidad de votos:
+                    |  #{imagen.cantidad_votos}
+
+                hr

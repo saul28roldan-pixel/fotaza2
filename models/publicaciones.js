@@ -57,6 +57,23 @@ export async function getPublicacionById(id) {
 
     return resultado.rows[0];
 }
+ export async function PublicacionesPorEtiqueta(etiquetaid) {
+
+    const sql = `
+        SELECT DISTINCT p.*, u.nombre, u.apellido
+        FROM publicaciones p
+        JOIN usuarios u
+            ON u.id = p.usuarioid
+        JOIN publicaciones_etiquetas pe
+            ON pe.publicacionid = p.id
+        WHERE pe.etiquetaid = $1
+        ORDER BY p.id DESC;
+    `;
+
+    const { rows } = await pool.query(sql, [etiquetaid]);
+
+    return rows;
+}
 export async function getPublicacionesByUsuario(usuarioid) {
 
     const consulta = `
@@ -84,21 +101,6 @@ export async function getPublicacionesPublicas() {
         await pool.query(consulta);
 
     return resultado.rows;
-}
-export async function bajaPublicacion(
-    id
-) {
-
-    const query = `
-        DELETE FROM publicaciones
-        WHERE id = $1
-    `;
-
-    await pool.query(
-        query,
-        [id]
-    );
-
 }
 
 export async function getPublicacionesDenunciadas() {
@@ -157,4 +159,30 @@ export async function buscarPublicaciones(titulo, autor, etiqueta) {
 
     const result = await pool.query(query);
     return result.rows;
+}
+export async function cerrarComentarios(id) {
+    
+const consulta= 'UPDATE publicaciones Set comentarios_cerrados= true Where id= $1';
+
+await pool.query(consulta,[id]);
+
+
+
+
+
+
+
+}
+export async function abrirComentarios(id) {
+    
+const consulta= 'UPDATE publicaciones Set comentarios_cerrados= false Where id= $1';
+
+await pool.query(consulta,[id]);
+
+
+
+
+
+
+
 }

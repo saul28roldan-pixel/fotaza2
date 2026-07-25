@@ -3,31 +3,43 @@ extends ../layout
 
 block contenido
 
-    h1 Usuarios que sigo
+    .card
+
+        .card-header
+
+            h1 Usuarios que sigo
+
+            p Personas a las que seguís en Fotaza.
 
     if seguidos.length > 0
 
         each seguido in seguidos
 
-            hr
+            .card
 
-            h3 #{seguido.nombre} #{seguido.apellido}
+                .card-header
 
-            p #{seguido.email}
+                    h2 #{seguido.nombre} #{seguido.apellido}
 
-            a(href=`/usuarios/${seguido.id}/publicaciones`)
-                button Ver publicaciones
+                    p= seguido.email
 
-            form(action=`/usuarios/${seguido.id}/dejar-de-seguir` method="POST")
-                button(type="submit") Dejar de seguir
+                .acciones
+
+                    a(href=`/usuarios/${seguido.id}/publicaciones`)
+                        button(type="button")
+                            | Ver publicaciones
+
+                    a(href=`/usuarios/${seguido.id}`)
+                        button(type="button")
+                            | Ver perfil
+
+                    
 
     else
 
-        p Todavía no seguís a nadie
+        .card
 
-
-
-
+            p Todavía no seguís a nadie.
 
 
 

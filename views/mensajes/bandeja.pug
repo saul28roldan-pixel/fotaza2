@@ -7,7 +7,7 @@ block contenido
     if conversaciones.length > 0
         each c in conversaciones
             hr
-            a(href=`/mensajes/${c.otrousuarioid}`)
-                button Ver conversación con usuario #{c.otrousuarioid}
+            a(href=`/mensajes/${c.id}`)
+                button #{c.nombre} #{c.apellido}
     else
         p No tenés mensajes todavía

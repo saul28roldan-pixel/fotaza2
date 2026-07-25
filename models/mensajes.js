@@ -25,15 +25,23 @@ export async function getMensajesBetweenUsers(usuarioid1, usuarioid2) {
     return result.rows;
 }
 export async function getConversaciones(usuarioid) {
+
     const query = `
         SELECT DISTINCT
-            CASE
-                WHEN remitenteid = $1 THEN destinatarioid
-                ELSE remitenteid
-            END AS otrousuarioid
-        FROM mensajes
-        WHERE remitenteid = $1 OR destinatarioid = $1
+            u.id,
+            u.nombre,
+            u.apellido
+        FROM mensajes m
+        JOIN usuarios u
+            ON u.id = CASE
+                WHEN m.remitenteid = $1 THEN m.destinatarioid
+                ELSE m.remitenteid
+            END
+        WHERE m.remitenteid = $1
+           OR m.destinatarioid = $1
     `;
+
     const result = await pool.query(query, [usuarioid]);
+
     return result.rows;
 }

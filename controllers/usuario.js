@@ -1,4 +1,14 @@
-import { saveOneUsuario, getUsuarioByEmail } from "../models/usuario.js";
+import { saveOneUsuario, getUsuarioByEmail,getUsuarioById } from "../models/usuario.js";
+
+
+import { getPublicacionesByUsuario } from "../models/publicaciones.js";
+import {
+    getCantidadSeguidores,
+    getCantidadSeguidos,
+    existeSeguimiento
+} from "../models/seguidores.js";
+
+import bcrypt from "bcrypt";
 
 export function getRegistro(req, res) {
     res.render("usuario/registro");
@@ -16,8 +26,8 @@ export async function postRegistro(req, res) {
             req.session.error = "Por favor completá todos los campos.";
             return res.redirect("/registro");
         }
-
-        const nuevoUsuario = { nombre, apellido, email, contrasena };
+const hash = await bcrypt.hash(contrasena, 10);
+        const nuevoUsuario = { nombre, apellido, email, contrasena:hash };
 
         await saveOneUsuario(nuevoUsuario);
 
@@ -46,10 +56,15 @@ export async function postLogin(req, res) {
             return res.redirect("/login");
         }
 
-        if (usuario.contrasena !== contrasena) {
-            req.session.error = "Contraseña incorrecta.";
-            return res.redirect("/login");
-        }
+        const coincide = await bcrypt.compare(
+    contrasena,
+    usuario.contrasena
+);
+
+if (!coincide) {
+    req.session.error = "Contraseña incorrecta.";
+    return res.redirect("/login");
+}
 
         if (!usuario.activo) {
             req.session.error = "Tu cuenta ha sido inactivada.";
@@ -62,5 +77,40 @@ export async function postLogin(req, res) {
         console.error(error);
         req.session.error = "Error al iniciar sesión. Intentá de nuevo.";
         res.redirect("/login");
+    }
+}
+
+
+export async function getPerfilUsuario(req, res) {
+
+    try {
+        const usuario = await getUsuarioById(req.params.id);
+
+        if (!usuario) {
+            req.session.error = "El usuario no existe.";
+            return res.redirect("/publicaciones");
+        }
+
+        const publicaciones = await getPublicacionesByUsuario(usuario.id);
+        const cantidadSeguidores = await getCantidadSeguidores(usuario.id);
+        const cantidadSeguidos = await getCantidadSeguidos(usuario.id);
+
+        let yaSigo = false;
+        if (req.session.usuario) {
+            yaSigo = !!(await existeSeguimiento(req.session.usuario.id, usuario.id));
+        }
+
+        res.render("usuario/perfil", {
+            usuario,
+            publicaciones,
+            cantidadSeguidores,
+            cantidadSeguidos,
+            yaSigo,
+            usuarioLogueado: req.session.usuario
+        });
+    } catch (error) {
+        console.error(error);
+        req.session.error = "Error al cargar el perfil del usuario.";
+        res.redirect("/publicaciones");
     }
 }

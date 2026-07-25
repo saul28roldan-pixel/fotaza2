@@ -6,15 +6,13 @@ import {
     getDenunciasComentarios,
     postBorrarComentario
 } from "../controllers/comentarios.js";
+import { estaLogueado } from "../middlewares/auth.js";
+
 const router = express.Router();
-router.post("/comentarios/:id/denunciar", postDenunciaComentario);
-router.get("/publicaciones/:id/denuncias-comentarios", getDenunciasComentarios);
-router.post("/comentarios/:id/borrar", postBorrarComentario);
 
-
-router.post(
-    "/imagenes/:id/comentarios",
-    postComentario
-);
+router.post("/imagenes/:id/comentarios", estaLogueado, postComentario);
+router.post("/comentarios/:id/denunciar", estaLogueado, postDenunciaComentario);
+router.post("/comentarios/:id/borrar", estaLogueado, postBorrarComentario);
+router.get("/publicaciones/:id/denuncias-comentarios", estaLogueado, getDenunciasComentarios);
 
 export default router;

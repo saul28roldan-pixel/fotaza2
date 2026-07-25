@@ -1,9 +1,7 @@
 import { getNotificaciones, marcarComoLeida } from "../models/notificaciones.js";
 
 export async function getNotificacionesUsuario(req, res) {
-    if (!req.session.usuario) {
-        return res.redirect("/login");
-    }
+   
 
     try {
         const notificaciones = await getNotificaciones(req.session.usuario.id);
@@ -17,9 +15,7 @@ export async function getNotificacionesUsuario(req, res) {
 }
 
 export async function postMarcarLeida(req, res) {
-    if (!req.session.usuario) {
-        return res.redirect("/login");
-    }
+   
 
     try {
         await marcarComoLeida(req.params.id);

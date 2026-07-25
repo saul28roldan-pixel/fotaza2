@@ -2,20 +2,57 @@ extends ../layout
 
 block contenido
 
-  a(href=`/publicaciones/${publicacionid}`)
-    button Volver
+    .card
 
-  h1 Comentarios denunciados
+        .card-header
 
-  if comentarios.length > 0
-    each comentario in comentarios
-      p #{comentario.nombre} #{comentario.apellido}: #{comentario.texto}
-      p Motivo: #{comentario.motivo}
-      p Descripción: #{comentario.descripcion}
+            h1 Comentarios denunciados
 
-      form(action=`/comentarios/${comentario.comentarioid}/borrar` method="POST")
-        input(type="hidden" name="publicacionid" value=publicacionid)
-        button Borrar comentario
-      hr
-  else
-    p No hay comentarios denunciados
+            p Revisá las denuncias realizadas sobre los comentarios de esta publicación.
+
+            .acciones
+
+                a(href=`/publicaciones/${publicacionid}`)
+                    button(type="button") Volver a la publicación
+
+        if comentarios.length > 0
+
+            each comentario in comentarios
+
+                .card
+
+                    h3 #{comentario.nombre} #{comentario.apellido}
+
+                    p
+                        strong Comentario:
+                        |  #{comentario.texto}
+
+                    p
+                        strong Motivo:
+                        |  #{comentario.motivo}
+
+                    p
+                        strong Descripción:
+                        |  #{comentario.descripcion}
+
+                    .acciones
+
+                        form(
+                            action=`/comentarios/${comentario.comentarioid}/borrar`
+                            method="POST"
+                        )
+
+                            input(
+                                type="hidden"
+                                name="publicacionid"
+                                value=publicacionid
+                            )
+
+                            button(type="submit")
+                                | Borrar comentario
+
+        else
+
+            .card
+
+                p No hay comentarios denunciados.

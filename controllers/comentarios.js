@@ -9,9 +9,7 @@ import {
 } from "../models/denuncia.js";
 
 export async function postComentario(req, res) {
-    if (!req.session.usuario) {
-        return res.redirect("/login");
-    }
+    
 
     try {
         const comentario = {

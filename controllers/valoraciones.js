@@ -2,16 +2,14 @@ import { saveValoracion, existeValoracion } from "../models/valoraciones.js";
 import { getImagenById } from "../models/imagenes.js";
 import { getPublicacionById } from "../models/publicaciones.js";
 import { saveNotificacion } from "../models/notificaciones.js";
-
+import { ordenarValoraciones } from "../models/valoraciones.js";
 export async function postValoracion(req, res) {
-    if (!req.session.usuario) {
-        return res.redirect("/login");
-    }
+    
 
     try {
         const usuarioid = req.session.usuario.id;
         const imagenid = req.params.id;
-        const puntaje = req.body.puntaje;
+        const puntaje =  Number(req.body.puntaje);
 
         const yaValoro = await existeValoracion(usuarioid, imagenid);
 
@@ -38,5 +36,25 @@ export async function postValoracion(req, res) {
         console.error(error);
         req.session.error = "Error al enviar la valoración. Intentá de nuevo.";
         res.redirect("back");
+    }
+}
+export async function getMejorValoradas(req, res) {
+
+    try {
+
+        const imagenes = await ordenarValoraciones();
+
+        res.render("valoraciones/mejorValoradas", {
+            imagenes,
+            usuarioLogueado: req.session.usuario
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        req.session.error = "Error al cargar las imágenes mejor valoradas.";
+
+        res.redirect("/publicaciones");
     }
 }

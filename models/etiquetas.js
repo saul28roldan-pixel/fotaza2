@@ -17,3 +17,16 @@ export async function deleteEtiquetasByPublicacion(publicacionid) {
         [publicacionid]
     );
 }
+export async function getEtiquetasByPublicacion(publicacionid) {
+    const query = `
+        SELECT e.*
+        FROM etiquetas e
+        INNER JOIN publicaciones_etiquetas pe
+            ON e.id = pe.etiquetaid
+        WHERE pe.publicacionid = $1
+        ORDER BY e.nombre ASC
+    `;
+
+    const result = await pool.query(query, [publicacionid]);
+    return result.rows;
+}

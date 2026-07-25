@@ -1,29 +1,22 @@
-import { saveImagen } from "../models/imagenes.js";
+import {
+    saveImagen,
+    getImagenById,getImagenesPublicasByPublicacion,getImagenesByPublicacion
+} from "../models/imagenes.js";
+import { getPublicacionById } from "../models/publicaciones.js";
 import { tieneDenunciasEnPublicacion } from "../models/denuncia.js";
 import multer from "multer";
-import path from "path";
 
-const storage = multer.diskStorage({
-    destination: function (req, file, cb) {
-        cb(null, "public/imagenes/");
-    },
-    filename: function (req, file, cb) {
-        const ext = path.extname(file.originalname);
-        const nombre = Date.now() + ext;
-        cb(null, nombre);
-    }
-});
+const storage = multer.memoryStorage();
 
 export const upload = multer({ storage });
 
 export async function postImagen(req, res) {
-    if (!req.session.usuario) {
-        return res.redirect("/login");
-    }
 
+   
     const publicacionid = req.params.id;
 
     try {
+
         if (!req.file) {
             req.session.error = "No se seleccionó ninguna imagen.";
             return res.redirect(`/publicaciones/${publicacionid}`);
@@ -36,14 +29,75 @@ export async function postImagen(req, res) {
             return res.redirect(`/publicaciones/${publicacionid}`);
         }
 
-        const ruta = "/imagenes/" + req.file.filename;
-
-        await saveImagen({ ruta, publicacionid });
+        await saveImagen({
+            nombre: req.file.originalname,
+            tipo: req.file.mimetype,
+            imagen: req.file.buffer,
+            publicacionid,
+            copyright: req.body.copyright === "on"
+        });
 
         res.redirect(`/publicaciones/${publicacionid}`);
+
     } catch (error) {
+
         console.error(error);
+
         req.session.error = "Error al subir la imagen. Intentá de nuevo.";
+
         res.redirect(`/publicaciones/${publicacionid}`);
+    }
+
+}
+export async function getImagen(req, res) {
+
+    try {
+
+        const id = req.params.id;
+
+        const imagen = await getImagenById(id);
+
+        if (!imagen) {
+            return res.status(404).send("Imagen no encontrada");
+        }
+
+        res.set("Content-Type", imagen.tipo);
+
+        res.send(imagen.imagen);
+
+    } catch (error) {
+
+        console.error(error);
+
+        res.status(500).send("Error al obtener la imagen");
+
+    }
+
+}
+export async function getDetallePublico(req, res) {
+
+    try {
+
+        const publicacion = await getPublicacionById(req.params.id);
+
+        if (!publicacion) {
+            req.session.error = "La publicación no existe.";
+            return res.redirect("/publico");
+        }
+
+        const imagenes = await getImagenesPublicasByPublicacion(req.params.id);
+
+        res.render("publicaciones/detallePublico", {
+            publicacion,
+            imagenes
+        });
+
+    } catch (error) {
+
+        console.error(error);
+
+        req.session.error = "Error al cargar la publicación.";
+
+        res.redirect("/publico");
     }
 }

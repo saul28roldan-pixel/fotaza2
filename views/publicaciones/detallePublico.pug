@@ -1,0 +1,85 @@
+extends ../layout
+
+block contenido
+
+
+    .card.publica-card
+
+
+        .publica-header
+
+
+            h1= publicacion.titulo
+
+
+            if publicacion.descripcion
+
+                p.descripcion= publicacion.descripcion
+
+
+
+
+
+        hr
+
+
+
+
+
+        h2 Imágenes públicas
+
+
+
+
+
+        if imagenes.length > 0
+
+
+
+            .galeria-publica
+
+
+
+                each imagen in imagenes
+
+
+
+                    .imagen-publica
+
+
+                        img(
+                            src=`/imagenes/${imagen.id}`
+                            alt="Imagen de la publicación"
+                        )
+
+
+
+
+
+        else
+
+
+
+            p Esta publicación no tiene imágenes públicas.
+
+
+
+
+
+        .registro-info
+
+
+
+            h3 ¿Te gusta Fotazza?
+
+
+
+            p
+                | Registrate para poder comentar, seguir usuarios, valorar imágenes, crear publicaciones y mucho más.
+
+
+
+            a(href="/registro")
+
+                button
+                    | Crear cuenta

@@ -32,7 +32,7 @@ app.use(
     })
 );
 
-// Inyecta el error en todas las vistas y lo borra de la sesión
+
 app.use((req, res, next) => {
     res.locals.error = req.session.error || null;
     delete req.session.error;
@@ -52,7 +52,7 @@ app.use(denunciasRouter);
 app.use("/", validorRouter);
 
 app.get("/", (req, res) => {
-    res.render("inicio", { usuario: req.session.usuario || null });
+    res.render("inicio", { usuarioLogueado: req.session.usuario || null });
 });
 
 app.get("/logout", (req, res) => {

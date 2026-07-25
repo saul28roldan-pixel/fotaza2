@@ -1,9 +1,7 @@
 import { existeDenuncia, saveDenuncia } from "../models/denuncia.js";
 
 export async function postDenuncia(req, res) {
-    if (!req.session.usuario) {
-        return res.redirect("/login");
-    }
+   
 
     try {
         const yaDenuncio = await existeDenuncia(

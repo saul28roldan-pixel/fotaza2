@@ -4,22 +4,21 @@ import {
     getAllPublicaciones,
     getPublicacionesByUsuario,
     getPublicacionesPublicas,
-    buscarPublicaciones
+    buscarPublicaciones, abrirComentarios,cerrarComentarios,PublicacionesPorEtiqueta
 } from "../models/publicaciones.js";
 import {
     getCantidadSeguidores,
-    getCantidadSeguidos
+    getCantidadSeguidos,
+    existeSeguimiento
 } from "../models/seguidores.js";
 import { getImagenesByPublicacion } from "../models/imagenes.js";
 import { getComentariosByImagen } from "../models/comentarios.js";
 import { getEstadisticasValoracion, existeValoracion } from "../models/valoraciones.js";
-import { getAllEtiquetas, saveEtiquetaPublicacion } from "../models/etiquetas.js";
+import { getAllEtiquetas, saveEtiquetaPublicacion ,getEtiquetasByPublicacion} from "../models/etiquetas.js";
 import { getColeccionesByUsuario } from "../models/colecciones.js";
 
 export async function getNuevaPublicacion(req, res) {
-    if (!req.session.usuario) {
-        return res.redirect("/login");
-    }
+    
 
     try {
         const etiquetas = await getAllEtiquetas();
@@ -32,10 +31,7 @@ export async function getNuevaPublicacion(req, res) {
 }
 
 export async function postNuevaPublicacion(req, res) {
-    if (!req.session.usuario) {
-        return res.redirect("/login");
-    }
-
+    
     try {
         const nuevaPublicacion = {
             titulo: req.body.titulo,
@@ -60,11 +56,30 @@ export async function postNuevaPublicacion(req, res) {
         res.redirect("/publicaciones/nueva");
     }
 }
+export async function getPublicacionesPorEtiqueta(req, res) {
+    try {
+        const etiquetaid = req.params.id;
 
+        const publicaciones = await PublicacionesPorEtiqueta(etiquetaid);
+        const etiquetas = await getAllEtiquetas();
+
+        res.render("publicaciones/lista", {
+            publicaciones,
+            etiquetas,
+            usuarioLogueado: req.session.usuario,
+            colecciones: [] 
+        });
+
+    } catch (error) {
+        console.error(error);
+         console.error('x');
+        res.redirect("/publicaciones");
+    }
+}
 export async function getPublicaciones(req, res) {
     try {
         const publicaciones = await getAllPublicaciones();
-
+        const etiquetas = await getAllEtiquetas();
         let colecciones = [];
         if (req.session.usuario) {
             colecciones = await getColeccionesByUsuario(req.session.usuario.id);
@@ -73,7 +88,8 @@ export async function getPublicaciones(req, res) {
         res.render("publicaciones/lista", {
             publicaciones,
             usuarioLogueado: req.session.usuario,
-            colecciones
+            colecciones,
+            etiquetas
         });
     } catch (error) {
         console.error(error);
@@ -83,9 +99,7 @@ export async function getPublicaciones(req, res) {
 }
 
 export async function getMisPublicaciones(req, res) {
-    if (!req.session.usuario) {
-        return res.redirect("/login");
-    }
+   
 
     try {
         const publicaciones = await getPublicacionesByUsuario(req.session.usuario.id);
@@ -127,10 +141,21 @@ export async function getPublicacion(req, res) {
             }
         }
 
+        let yaSigue = false;
+
+        if (req.session.usuario && req.session.usuario.id != publicacion.usuarioid) {
+            yaSigue = await existeSeguimiento(
+                req.session.usuario.id,
+                publicacion.usuarioid
+            );
+        }
+      const etiquetas = await getEtiquetasByPublicacion(publicacion.id);
         res.render("publicaciones/detalle", {
             publicacion,
             imagenes,
-            usuarioLogueado: req.session.usuario
+            usuarioLogueado: req.session.usuario,
+            yaSigue,
+            etiquetas
         });
     } catch (error) {
         console.error(error);
@@ -154,8 +179,8 @@ export async function getPublicacionesUsuario(req, res) {
 export async function getContenidoPublico(req, res) {
     try {
         const publicaciones = await getPublicacionesPublicas();
-
-        res.render("publicaciones/publicas", { publicaciones });
+const etiquetas = await getAllEtiquetas();
+        res.render("publicaciones/publicas", { publicaciones,etiquetas });
     } catch (error) {
         console.error(error);
         req.session.error = "Error al cargar el contenido público.";
@@ -187,3 +212,47 @@ export async function getBuscador(req, res) {
         res.redirect("/publicaciones");
     }
 }
+export async function postCerrarComentarios(req, res) {
+    if (!req.session.usuario) {
+        return res.redirect("/login");
+    }
+
+    try {
+        const publicacion = await getPublicacionById(req.params.id);
+
+        if (!publicacion || publicacion.usuarioid != req.session.usuario.id) {
+            req.session.error = "No podés modificar esta publicación.";
+            return res.redirect(`/publicaciones/${req.params.id}`);
+        }
+
+        await cerrarComentarios(req.params.id);
+
+        res.redirect(`/publicaciones/${req.params.id}`);
+    } catch (error) {
+        console.error(error);
+        req.session.error = "Error al cerrar los comentarios. Intentá de nuevo.";
+        res.redirect(`/publicaciones/${req.params.id}`);
+    }
+}
+
+export async function postAbrirComentarios(req, res) {
+   
+
+    try {
+        const publicacion = await getPublicacionById(req.params.id);
+
+        if (!publicacion || publicacion.usuarioid != req.session.usuario.id) {
+            req.session.error = "No podés modificar esta publicación.";
+            return res.redirect(`/publicaciones/${req.params.id}`);
+        }
+
+        await abrirComentarios(req.params.id);
+
+        res.redirect(`/publicaciones/${req.params.id}`);
+    } catch (error) {
+        console.error(error);
+        req.session.error = "Error al abrir los comentarios. Intentá de nuevo.";
+        res.redirect(`/publicaciones/${req.params.id}`);
+    }
+}
+
