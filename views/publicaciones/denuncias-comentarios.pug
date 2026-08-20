@@ -13,7 +13,7 @@ block contenido
             .acciones
 
                 a(href=`/publicaciones/${publicacionid}`)
-                    button(type="button") Volver a la publicación
+                    button.btn.btn-outline.btn-sm(type="button") Volver a la publicación
 
         if comentarios.length > 0
 
@@ -48,11 +48,11 @@ block contenido
                                 value=publicacionid
                             )
 
-                            button(type="submit")
+                            button.btn.btn-danger.btn-sm(type="submit")
                                 | Borrar comentario
 
         else
 
             .card
 
-                p No hay comentarios denunciados.
+                p.empty-state No hay comentarios denunciados.

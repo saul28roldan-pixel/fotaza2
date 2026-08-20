@@ -1,47 +1,56 @@
 html
     head
-     link(rel="stylesheet" href="/css/estilos.css")
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        title Fotazza · Login
+        link(rel="stylesheet" href="/css/estilos.css")
     body
 
-    .card
+    .auth-page
 
-        .card-header
+        .card.auth-card
 
-            h1 Login
+            .card-header
 
-            p Ingresá a tu cuenta de Fotaza.
+                h1 Login
 
-        if error
+                p Ingresá a tu cuenta de Fotazza.
 
-            p.error= error
+            if error
+
+                p.alert.alert-error= error
 
 
-        form(
-            action="/login"
-            method="POST"
-        )
-
-            label(for="email")
-                | Email
-
-            input(
-                type="email"
-                id="email"
-                name="email"
-                required
+            form.auth-form(
+                action="/login"
+                method="POST"
             )
 
+                .field
+                    label(for="email")
+                        | Email
 
-            label(for="contrasena")
-                | Contraseña
+                    input(
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                    )
 
-            input(
-                type="password"
-                id="contrasena"
-                name="contrasena"
-                required
-            )
+                .field
+                    label(for="contrasena")
+                        | Contraseña
 
+                    input(
+                        type="password"
+                        id="contrasena"
+                        name="contrasena"
+                        required
+                    )
 
-            button(type="submit")
-                | Ingresar
+                button.btn.btn-primary.btn-block(type="submit")
+                    | Ingresar
+
+            p.auth-switch
+                | ¿No tenés cuenta?
+                a(href="/registro") Registrate

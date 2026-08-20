@@ -3,35 +3,42 @@ html
         meta(charset="UTF-8")
         meta(name="viewport" content="width=device-width, initial-scale=1")
         title Fotazza
+        link(rel="preconnect" href="https://fonts.googleapis.com")
         link(rel="stylesheet" href="/css/estilos.css")
 
     body
+        nav.navbar
+            a.brand(href="/publicaciones") Fotazza
 
-        nav
-            a(href="/publicaciones")
-                button Inicio
-            a(href="/mis-publicaciones")
-                button Mis publicaciones
-            a(href="/publicaciones/nueva")
-                button Nueva publicación
-            a(href="/buscador")
-                button Explorar
-            a(href="/notificaciones")
-                button Notificaciones
-            a(href="/colecciones")
-                button Colecciones
-            a(href="/mensajes")
-                button Mensajes
-            if usuarioLogueado && usuarioLogueado.rol == "validador"
-                a(href="/validacion")
-                    button Validar
-            a(href="/mejor-valoradas") Mejor valoradas
-            a(href="/logout")
+            .navbar-links
+                a.nav-link(href="/publicaciones")
+                    button Inicio
+                a.nav-link(href="/mis-publicaciones")
+                    button Mis publicaciones
+                a.nav-link(href="/publicaciones/nueva")
+                    button Nueva publicación
+                a.nav-link(href="/buscador")
+                    button Explorar
+                a.nav-link(href="/notificaciones")
+                    button Notificaciones
+                a.nav-link(href="/colecciones")
+                    button Colecciones
+                a.nav-link(href="/mensajes")
+                    button Mensajes
+                if usuarioLogueado && usuarioLogueado.rol == "validador"
+                    a.nav-link.nav-link--accent(href="/validacion")
+                        button Validar
+                a.nav-link(href="/mejor-valoradas") Mejor valoradas
+
+            a.nav-link.nav-link--danger(href="/logout")
                 button Cerrar sesión
 
-        main
-
+        main.main-content
             if error
-                p.error= error
+                p.alert.alert-error= error
 
             block contenido
+
+        script(src="/js/carousel.js")
+        script(src="/js/comentarios.js")
+        script(src="/js/valoracion.js")

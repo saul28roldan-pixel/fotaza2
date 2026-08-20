@@ -1,19 +1,39 @@
 extends ../layout
+
 block contenido
-    h1 Contenido público
-    hr
+    h1.page-title Contenido público
+
     if publicaciones.length > 0
-        each publicacion in publicaciones
-            .card
-                .card-header
-                    h3= publicacion.titulo
-                    if publicacion.descripcion
-                        p= publicacion.descripcion
-                    p
-                        strong Autor:
-                        |  #{publicacion.nombre} #{publicacion.apellido}
-                .acciones
-                    a(href=`/publico/${publicacion.id}`)
-                        button Ver publicación
+        .post-grid
+            each publicacion in publicaciones
+                .card
+                    .card-header
+                        h3= publicacion.titulo
+                        if publicacion.descripcion
+                            p= publicacion.descripcion
+                        p.post-author
+                            strong Autor:
+                            |  #{publicacion.nombre} #{publicacion.apellido}
+
+                    if publicacion.imagenes && publicacion.imagenes.length > 0
+                        .carousel(data-publicacion=publicacion.id)
+                            each imagen, index in publicacion.imagenes
+                                img.carousel-img(
+                                    src=`/imagenes/${imagen.id}`
+                                    class=index === 0 ? "activa" : ""
+                                )
+                            if publicacion.imagenes.length > 1
+                                button.carousel-prev(type="button") ❮
+                                button.carousel-next(type="button") ❯
+
+                    .acciones
+                        a(href=`/publico/${publicacion.id}`)
+                            button.btn.btn-secondary.btn-sm Ver publicación
     else
-        p No hay publicaciones públicas disponibles.
+        p.empty-state No hay publicaciones públicas disponibles.
+
+    if etiquetas && etiquetas.length > 0
+        .etiquetas
+            h3 Etiquetas
+            each etiqueta in etiquetas
+                a.tag-link(href=`/publicaciones/etiqueta/${etiqueta.id}`)= etiqueta.nombre

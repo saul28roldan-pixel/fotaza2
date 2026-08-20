@@ -2,12 +2,13 @@ extends ../layout
 
 block contenido
 
-    h1 Mis mensajes
+    h1.page-title Mis mensajes
 
     if conversaciones.length > 0
-        each c in conversaciones
-            hr
-            a(href=`/mensajes/${c.id}`)
-                button #{c.nombre} #{c.apellido}
+        .message-list
+            each c in conversaciones
+                a.card.message-item(href=`/mensajes/${c.id}`)
+                    span.message-name #{c.nombre} #{c.apellido}
+                    button.btn.btn-secondary.btn-sm Abrir
     else
-        p No tenés mensajes todavía
+        p.empty-state No tenés mensajes todavía

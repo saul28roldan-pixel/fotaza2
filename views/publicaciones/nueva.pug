@@ -2,46 +2,29 @@ extends ../layout
 
 block contenido
 
-
     .card
-
 
         .card-header
 
-
             h1 Nueva publicación
-
 
             p
                 | Compartí una nueva publicación con la comunidad de Fotazza.
 
-
-
-
-
-        form(
+        form.form-publicacion(
             action="/publicaciones/nueva"
             method="POST"
-            class="form-publicacion"
         )
-
 
             .form-grid
 
-
-
                 .card
-
 
                     h3 Información
 
-
-
-                    div
-
+                    .field
                         label(for="titulo")
                             | Título
-
 
                         input(
                             type="text"
@@ -50,73 +33,43 @@ block contenido
                             required
                         )
 
-
-
-
-
-                    div
-
+                    .field
                         label(for="descripcion")
                             | Descripción
-
 
                         textarea(
                             id="descripcion"
                             name="descripcion"
                         )
 
-
-
-
-
-
-
                 .card
-
-
 
                     h3 Etiquetas
 
-
-
                     if etiquetas && etiquetas.length > 0
 
+                        .tag-checklist
 
+                            each etiqueta in etiquetas
 
-                        each etiqueta in etiquetas
+                                .check-etiqueta
 
+                                    input(
+                                        type="checkbox"
+                                        id=`etiqueta-${etiqueta.id}`
+                                        name="etiquetas"
+                                        value=etiqueta.id
+                                    )
 
-
-                            .check-etiqueta
-
-
-                                input(
-                                    type="checkbox"
-                                    id=`etiqueta-${etiqueta.id}`
-                                    name="etiquetas"
-                                    value=etiqueta.id
-                                )
-
-
-
-                                label(
-                                    for=`etiqueta-${etiqueta.id}`
-                                )
-                                    | #{etiqueta.nombre}
-
-
-
-
+                                    label(
+                                        for=`etiqueta-${etiqueta.id}`
+                                    )
+                                        | #{etiqueta.nombre}
 
                     else
 
+                        p.empty-state No hay etiquetas disponibles
 
-                        p No hay etiquetas disponibles
-
-
-
-
-
-            button(type="submit")
+            button.btn.btn-primary.btn-block(type="submit")
 
                 | Publicar ahora

@@ -8,7 +8,41 @@ import multer from "multer";
 
 const storage = multer.memoryStorage();
 
-export const upload = multer({ storage });
+const TIPOS_PERMITIDOS = ["image/jpeg", "image/png"];
+const TAMANIO_MAXIMO_MB = 5;
+
+export const upload = multer({
+    storage,
+    limits: {
+        fileSize: TAMANIO_MAXIMO_MB * 1024 * 1024
+    },
+    fileFilter: (req, file, cb) => {
+        if (!TIPOS_PERMITIDOS.includes(file.mimetype)) {
+            return cb(new Error("TIPO_NO_PERMITIDO"));
+        }
+        cb(null, true);
+    }
+});
+
+export function manejarErrorUpload(error, req, res, next) {
+
+    if (!error) {
+        return next();
+    }
+
+    const publicacionid = req.params.id;
+
+    if (error instanceof multer.MulterError && error.code === "LIMIT_FILE_SIZE") {
+        req.session.error = `La imagen no puede pesar más de ${TAMANIO_MAXIMO_MB}MB.`;
+    } else if (error.message === "TIPO_NO_PERMITIDO") {
+        req.session.error = "Formato no permitido. Solo se aceptan imágenes JPG, PNG, WEBP o GIF.";
+    } else {
+        console.error(error);
+        req.session.error = "Error al subir la imagen. Intentá de nuevo.";
+    }
+
+    res.redirect(`/publicaciones/${publicacionid}`);
+}
 
 export async function postImagen(req, res) {
 

@@ -2,30 +2,29 @@ extends ../layout
 
 block contenido
 
-    h1 Imágenes mejor valoradas
+    h1.page-title Imágenes mejor valoradas
 
     if imagenes.length === 0
 
-        p No hay imágenes con más de 3 valoraciones.
+        p.empty-state No hay imágenes con más de 3 valoraciones.
 
     else
 
-        each imagen in imagenes
+        .rated-grid
+            each imagen in imagenes
 
-            .tarjeta-imagen
+                .card.rated-image-card
 
-                img(
-                    src=`/imagenes/${imagen.id}`
-                    alt="Imagen"
-                    width="500"
-                )
+                    .rated-image-frame
+                        img(
+                            src=`/imagenes/${imagen.id}`
+                            alt="Imagen"
+                        )
 
-                p
-                    strong Promedio:
-                    | #{imagen.promedio} ⭐
+                    p.rating-summary
+                        strong Promedio:
+                        | #{imagen.promedio} ⭐
 
-                p
-                    strong Cantidad de votos:
-                    |  #{imagen.cantidad_votos}
-
-                hr
+                    p.rating-summary
+                        strong Cantidad de votos:
+                        |  #{imagen.cantidad_votos}

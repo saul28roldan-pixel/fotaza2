@@ -2,47 +2,37 @@ extends ./layout
 
 block contenido
 
-    .card
-
-        .card-header
-
-            h1 Notificaciones
-
-            p Todas tus novedades de Fotazza.
-
+    h1.page-title Notificaciones
 
     if notificaciones.length > 0
 
-        each n in notificaciones
+        .notification-list
+            each n in notificaciones
 
-            .card
+                .card.notification-item(class=n.leida ? "" : "unread")
 
-                .card-header
+                    .card-header
 
-                    h3= n.mensaje
+                        h3= n.mensaje
 
-                    p= n.fecha
+                        p.notification-date= n.fecha
 
+                    .acciones
 
-                .acciones
+                        if !n.leida
 
-                    if !n.leida
+                            form(
+                                action=`/notificaciones/leer/${n.id}`
+                                method="POST"
+                            )
 
-                        form(
-                            action=`/notificaciones/leer/${n.id}`
-                            method="POST"
-                        )
+                                button.btn.btn-primary.btn-sm(type="submit")
+                                    | Marcar como leída
 
-                            button(type="submit")
-                                | Marcar como leída
+                        else
 
-                    else
-
-                        p Leída
-
+                            span.badge.badge-read Leída
 
     else
 
-        .card
-
-            p No tenés notificaciones.
+        p.empty-state No tenés notificaciones.

@@ -2,26 +2,21 @@ extends ../layout
 
 block contenido
 
-    h1 Conversación con #{otroUsuario.nombre} #{otroUsuario.apellido}
+    h1.page-title Conversación con #{otroUsuario.nombre} #{otroUsuario.apellido}
 
-    p Perfil: #{otroUsuario.nombre} #{otroUsuario.apellido} - #{otroUsuario.email}
+    p.chat-subtitle Perfil: #{otroUsuario.nombre} #{otroUsuario.apellido} - #{otroUsuario.email}
 
-    hr
+    .chat-thread
+        if mensajes.length > 0
+            each mensaje in mensajes
+                .chat-bubble
+                    p
+                        strong #{mensaje.nombre} #{mensaje.apellido}:
+                        |  #{mensaje.texto}
+                        small.chat-time  - #{mensaje.fecha}
+        else
+            p.empty-state No hay mensajes aún
 
-    if mensajes.length > 0
-        each mensaje in mensajes
-            p
-                strong #{mensaje.nombre} #{mensaje.apellido}:
-                |  #{mensaje.texto}
-                small  - #{mensaje.fecha}
-            hr
-    else
-        p No hay mensajes aún
-
-    hr
-
-    form(action=`/mensajes/${otroUsuario.id}` method="POST")
+    form.chat-form(action=`/mensajes/${otroUsuario.id}` method="POST")
         textarea(name="texto" placeholder="Escribí tu mensaje" required)
-        br
-        br
-        button(type="submit") Enviar
+        button.btn.btn-primary(type="submit") Enviar

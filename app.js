@@ -16,7 +16,6 @@ import coleccionesRouter from "./routes/colecciones.js";
 dotenv.config();
 
 const app = express();
-
 const PORT = process.env.PORT || 3000;
 
 app.set("view engine", "pug");

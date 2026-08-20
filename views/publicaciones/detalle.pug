@@ -32,7 +32,7 @@ block contenido
                                 value=`/publicaciones/${publicacion.id}`
                             )
 
-                            button(type="submit")
+                            button.btn.btn-outline(type="submit")
                                 | Dejar de seguir
 
                     else
@@ -48,7 +48,7 @@ block contenido
                                 value=`/publicaciones/${publicacion.id}`
                             )
 
-                            button(type="submit")
+                            button.btn.btn-primary(type="submit")
                                 | Seguir usuario
 
                 if usuarioLogueado && usuarioLogueado.id == publicacion.usuarioid
@@ -60,7 +60,7 @@ block contenido
                             method="POST"
                         )
 
-                            button(type="submit")
+                            button.btn.btn-secondary(type="submit")
                                 | Abrir comentarios
 
                     else
@@ -70,11 +70,11 @@ block contenido
                             method="POST"
                         )
 
-                            button(type="submit")
+                            button.btn.btn-secondary(type="submit")
                                 | Cerrar comentarios
 
                     a(href=`/publicaciones/${publicacion.id}/denuncias-comentarios`)
-                        button(type="button")
+                        button.btn.btn-outline.btn-sm(type="button")
                             | Ver comentarios denunciados
 
             if etiquetas && etiquetas.length > 0
@@ -86,7 +86,7 @@ block contenido
                         a(href=`/publicaciones/etiqueta/${etiqueta.id}`)
                             span.etiqueta= etiqueta.nombre
 
-        h2 Imágenes
+        h2.section-title Imágenes
 
         if imagenes && imagenes.length > 0
 
@@ -112,10 +112,10 @@ block contenido
                                         method="POST"
                                     )
 
-                                        button(type="submit")
-                                            | Me interesa
+                                        button.btn.btn-like(type="submit")
+                                            | ♥ Me interesa
 
-                                    form(
+                                    form.report-form(
                                         action=`/imagenes/${imagen.id}/denunciar`
                                         method="POST"
                                     )
@@ -126,20 +126,20 @@ block contenido
                                             value=publicacion.id
                                         )
 
-                                        input(
+                                        input.input-sm(
                                             type="text"
                                             name="motivo"
                                             placeholder="Motivo"
                                             required
                                         )
 
-                                        textarea(
+                                        textarea.textarea-sm(
                                             name="descripcion"
                                             placeholder="Descripción"
                                             required
                                         )
 
-                                        button(type="submit")
+                                        button.btn.btn-danger.btn-sm(type="submit")
                                             | Denunciar imagen
 
                         .lateral-imagen
@@ -150,25 +150,25 @@ block contenido
 
                                 if usuarioLogueado && usuarioLogueado.id != publicacion.usuarioid
 
-                                    form(
+                                    form.form-valoracion(
                                         action=`/imagenes/${imagen.id}/valorar`
                                         method="POST"
                                     )
 
                                         label Puntaje
 
-                                        select(name="puntaje")
+                                        select.select-inline(name="puntaje")
 
                                             each n in [1,2,3,4,5]
 
                                                 option(value=n)= n
 
-                                        button(type="submit")
+                                        button.btn.btn-primary.btn-sm(type="submit")
                                             | Valorar
 
-                                p Promedio: #{imagen.valoraciones.promedio}
+                                p.rating-summary Promedio: #{imagen.valoraciones.promedio} ⭐
 
-                                p Cantidad de votos: #{imagen.valoraciones.cantidad}
+                                p.rating-summary Cantidad de votos: #{imagen.valoraciones.cantidad}
 
                             .comentarios-contenedor
 
@@ -188,7 +188,7 @@ block contenido
 
                                             if usuarioLogueado && comentario.usuarioid != usuarioLogueado.id
 
-                                                form(
+                                                form.report-form(
                                                     action=`/comentarios/${comentario.id}/denunciar`
                                                     method="POST"
                                                 )
@@ -199,33 +199,33 @@ block contenido
                                                         value=publicacion.id
                                                     )
 
-                                                    input(
+                                                    input.input-sm(
                                                         type="text"
                                                         name="motivo"
                                                         placeholder="Motivo"
                                                         required
                                                     )
 
-                                                    textarea(
+                                                    textarea.textarea-sm(
                                                         name="descripcion"
                                                         placeholder="Descripción"
                                                         required
                                                     )
 
-                                                    button(type="submit")
+                                                    button.btn.btn-danger.btn-sm(type="submit")
                                                         | Denunciar comentario
 
                                 else
 
-                                    p Sin comentarios.
+                                    p.sin-comentarios Sin comentarios.
 
                                 if publicacion.comentarios_cerrados
 
-                                    p Los comentarios están cerrados para esta publicación.
+                                    p.comments-closed Los comentarios están cerrados para esta publicación.
 
                                 else
 
-                                    form(
+                                    form.form-comentario(
                                         action=`/imagenes/${imagen.id}/comentarios`
                                         method="POST"
                                     )
@@ -236,12 +236,12 @@ block contenido
                                             required
                                         )
 
-                                        button(type="submit")
+                                        button.btn.btn-primary.btn-sm(type="submit")
                                             | Comentar
 
         else
 
-            p Esta publicación todavía no tiene imágenes.
+            p.empty-state Esta publicación todavía no tiene imágenes.
 
         if usuarioLogueado && usuarioLogueado.id == publicacion.usuarioid
 
@@ -257,16 +257,17 @@ block contenido
 
                     h3 Nueva imagen
 
-                    label(for="imagen")
-                        | Seleccionar imagen
+                    .field
+                        label(for="imagen")
+                            | Seleccionar imagen
 
-                    input(
-                        type="file"
-                        id="imagen"
-                        name="imagen"
-                        accept="image/*"
-                        required
-                    )
+                        input(
+                            type="file"
+                            id="imagen"
+                            name="imagen"
+                            accept="image/*"
+                            required
+                        )
 
                     .check-etiqueta
 
@@ -279,5 +280,5 @@ block contenido
                         label(for="copyright")
                             | Esta imagen tiene copyright
 
-                    button(type="submit")
+                    button.btn.btn-primary(type="submit")
                         | Agregar imagen

@@ -3,45 +3,34 @@ extends ../layout
 
 block contenido
 
-    .card
-
-        .card-header
-
-            h1 Usuarios que sigo
-
-            p Personas a las que seguís en Fotaza.
+    h1.page-title Usuarios que sigo
 
     if seguidos.length > 0
 
-        each seguido in seguidos
+        .post-grid
+            each seguido in seguidos
 
-            .card
+                .card
 
-                .card-header
+                    .card-header
 
-                    h2 #{seguido.nombre} #{seguido.apellido}
+                        h2 #{seguido.nombre} #{seguido.apellido}
 
-                    p= seguido.email
+                        p.post-author= seguido.email
 
-                .acciones
+                    .acciones
 
-                    a(href=`/usuarios/${seguido.id}/publicaciones`)
-                        button(type="button")
-                            | Ver publicaciones
+                        a(href=`/usuarios/${seguido.id}/publicaciones`)
+                            button.btn.btn-secondary.btn-sm(type="button")
+                                | Ver publicaciones
 
-                    a(href=`/usuarios/${seguido.id}`)
-                        button(type="button")
-                            | Ver perfil
-
-                    
+                        a(href=`/usuarios/${seguido.id}`)
+                            button.btn.btn-outline.btn-sm(type="button")
+                                | Ver perfil
 
     else
 
-        .card
-
-            p Todavía no seguís a nadie.
-
-
+        p.empty-state Todavía no seguís a nadie.
 
 
 

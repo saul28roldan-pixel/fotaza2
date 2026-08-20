@@ -9,7 +9,9 @@ import {
 } from "../models/denuncia.js";
 
 export async function postComentario(req, res) {
-    
+
+    const esPeticionAjax = req.headers.accept &&
+        req.headers.accept.includes("application/json");
 
     try {
         const comentario = {
@@ -18,7 +20,7 @@ export async function postComentario(req, res) {
             imagenid: req.params.id
         };
 
-        await saveComentario(comentario);
+        const comentarioGuardado = await saveComentario(comentario);
 
         const imagen = await getImagenById(req.params.id);
         const publicacion = await getPublicacionById(imagen.publicacionid);
@@ -30,9 +32,29 @@ export async function postComentario(req, res) {
             });
         }
 
+        if (esPeticionAjax) {
+            return res.status(201).json({
+                comentario: {
+                    id: comentarioGuardado.id,
+                    texto: comentario.texto,
+                    usuarioid: comentario.usuarioid,
+                    imagenid: comentario.imagenid,
+                    nombre: req.session.usuario.nombre,
+                    apellido: req.session.usuario.apellido
+                }
+            });
+        }
+
         res.redirect(`/publicaciones/${imagen.publicacionid}`);
     } catch (error) {
         console.error(error);
+
+        if (esPeticionAjax) {
+            return res.status(500).json({
+                error: "Error al publicar el comentario. Intentá de nuevo."
+            });
+        }
+
         req.session.error = "Error al publicar el comentario. Intentá de nuevo.";
         res.redirect("back");
     }

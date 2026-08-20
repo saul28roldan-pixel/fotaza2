@@ -1,107 +1,54 @@
 extends ../layout
 
 block contenido
-
-
-    .card
-
-
+    .card.profile-header
         h1 Mi perfil
 
+        .profile-stats
+            .stat
+                strong.stat-number= cantidadSeguidores
+                span.stat-label Seguidores
 
+            .stat
+                strong.stat-number= cantidadSeguidos
+                span.stat-label Seguidos
 
-        .estadisticas
-
-
-            .estadistica
-
-                h2= cantidadSeguidores
-
-                p Seguidores
-
-
-
-            .estadistica
-
-                h2= cantidadSeguidos
-
-                p Seguidos
-
-
-
-
-
-        .acciones-perfil
-
-
+        .acciones
             a(href="/mis-seguidores")
-
-                button
+                button.btn.btn-outline
                     | Ver mis seguidores
 
-
-
             a(href="/mis-seguidos")
-
-                button
+                button.btn.btn-outline
                     | Ver seguidos
 
-
-
-
-
-
-    hr
-
-
-
-
-
-    h1 Mis publicaciones
-
-
-
-
+    h1.page-title Mis publicaciones
 
     if publicaciones.length > 0
+        .post-grid
+            each publicacion in publicaciones
+                .card
+                    .card-header
+                        h3= publicacion.titulo
 
+                        if publicacion.descripcion
+                            p= publicacion.descripcion
 
+                    if publicacion.imagenes && publicacion.imagenes.length > 0
+                        .carousel(data-publicacion=publicacion.id)
+                            each imagen, index in publicacion.imagenes
+                                img.carousel-img(
+                                    src=`/imagenes/${imagen.id}`
+                                    class=index === 0 ? "activa" : ""
+                                )
+                            if publicacion.imagenes.length > 1
+                                button.carousel-prev(type="button") ❮
+                                button.carousel-next(type="button") ❯
 
-        each publicacion in publicaciones
-
-
-
-            .card
-
-
-                .card-header
-
-
-                    h3= publicacion.titulo
-
-
-
-                    if publicacion.descripcion
-
-                        p= publicacion.descripcion
-
-
-
-
-                .acciones
-
-
-                    a(href=`/publicaciones/${publicacion.id}`)
-
-                        button
-                            | Ver publicación
-
-
-
-
+                    .acciones
+                        a(href=`/publicaciones/${publicacion.id}`)
+                            button.btn.btn-secondary.btn-sm
+                                | Ver publicación
 
     else
-
-
-
-        p Todavía no publicaste nada.
+        p.empty-state Todavía no publicaste nada.

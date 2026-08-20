@@ -1,10 +1,12 @@
-import { saveValoracion, existeValoracion } from "../models/valoraciones.js";
+import { saveValoracion, existeValoracion, getEstadisticasValoracion } from "../models/valoraciones.js";
 import { getImagenById } from "../models/imagenes.js";
 import { getPublicacionById } from "../models/publicaciones.js";
 import { saveNotificacion } from "../models/notificaciones.js";
 import { ordenarValoraciones } from "../models/valoraciones.js";
 export async function postValoracion(req, res) {
-    
+
+    const esPeticionAjax = req.headers.accept &&
+        req.headers.accept.includes("application/json");
 
     try {
         const usuarioid = req.session.usuario.id;
@@ -14,6 +16,11 @@ export async function postValoracion(req, res) {
         const yaValoro = await existeValoracion(usuarioid, imagenid);
 
         if (yaValoro) {
+            if (esPeticionAjax) {
+                return res.status(400).json({
+                    error: "Ya valoraste esta imagen."
+                });
+            }
             req.session.error = "Ya valoraste esta imagen.";
             const imagen = await getImagenById(imagenid);
             return res.redirect(`/publicaciones/${imagen.publicacionid}`);
@@ -31,9 +38,27 @@ export async function postValoracion(req, res) {
             });
         }
 
+        if (esPeticionAjax) {
+            const estadisticas = await getEstadisticasValoracion(imagenid);
+
+            return res.status(201).json({
+                valoracion: {
+                    promedio: estadisticas.promedio,
+                    cantidad: estadisticas.cantidad
+                }
+            });
+        }
+
         res.redirect(`/publicaciones/${imagen.publicacionid}`);
     } catch (error) {
         console.error(error);
+
+        if (esPeticionAjax) {
+            return res.status(500).json({
+                error: "Error al enviar la valoración. Intentá de nuevo."
+            });
+        }
+
         req.session.error = "Error al enviar la valoración. Intentá de nuevo.";
         res.redirect("back");
     }

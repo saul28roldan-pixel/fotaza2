@@ -61,6 +61,9 @@ export async function getPublicacionesPorEtiqueta(req, res) {
         const etiquetaid = req.params.id;
 
         const publicaciones = await PublicacionesPorEtiqueta(etiquetaid);
+        for (const publicacion of publicaciones) {
+    publicacion.imagenes = await getImagenesByPublicacion(publicacion.id);
+}
         const etiquetas = await getAllEtiquetas();
 
         res.render("publicaciones/lista", {
@@ -79,6 +82,11 @@ export async function getPublicacionesPorEtiqueta(req, res) {
 export async function getPublicaciones(req, res) {
     try {
         const publicaciones = await getAllPublicaciones();
+
+     for (const publicacion of publicaciones) {
+    publicacion.imagenes = await getImagenesByPublicacion(publicacion.id);
+}
+
         const etiquetas = await getAllEtiquetas();
         let colecciones = [];
         if (req.session.usuario) {
@@ -103,6 +111,9 @@ export async function getMisPublicaciones(req, res) {
 
     try {
         const publicaciones = await getPublicacionesByUsuario(req.session.usuario.id);
+        for (const publicacion of publicaciones) {
+    publicacion.imagenes = await getImagenesByPublicacion(publicacion.id);
+}
         const cantidadSeguidores = await getCantidadSeguidores(req.session.usuario.id);
         const cantidadSeguidos = await getCantidadSeguidos(req.session.usuario.id);
 
@@ -179,6 +190,9 @@ export async function getPublicacionesUsuario(req, res) {
 export async function getContenidoPublico(req, res) {
     try {
         const publicaciones = await getPublicacionesPublicas();
+        for (const publicacion of publicaciones) {
+    publicacion.imagenes = await getImagenesByPublicacion(publicacion.id);
+}
 const etiquetas = await getAllEtiquetas();
         res.render("publicaciones/publicas", { publicaciones,etiquetas });
     } catch (error) {
@@ -197,6 +211,9 @@ export async function getBuscador(req, res) {
         let publicaciones = [];
         if (titulo || autor || etiqueta) {
             publicaciones = await buscarPublicaciones(titulo, autor, etiqueta);
+        for (const publicacion of publicaciones) {
+    publicacion.imagenes = await getImagenesByPublicacion(publicacion.id);
+}
         }
 
         const etiquetas = await getAllEtiquetas();

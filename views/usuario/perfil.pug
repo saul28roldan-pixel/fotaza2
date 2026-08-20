@@ -2,39 +2,41 @@ extends ../layout
 
 block contenido
 
-    h1 #{usuario.nombre} #{usuario.apellido}
+    .card.profile-header
 
-    p #{usuario.email}
+        h1.profile-name #{usuario.nombre} #{usuario.apellido}
 
-    p
-        strong Seguidores:
-        | #{cantidadSeguidores} ·
-        strong Seguidos:
-        | #{cantidadSeguidos}
+        p.profile-email #{usuario.email}
 
-    if usuarioLogueado && usuarioLogueado.id != usuario.id
-        if yaSigo
-            form(action=`/usuarios/${usuario.id}/dejar-de-seguir` method="POST")
-                input(type="hidden" name="volverA" value=`/usuarios/${usuario.id}`)
-                button(type="submit") Dejar de seguir
-        else
-            form(action=`/usuarios/${usuario.id}/seguir` method="POST")
-                input(type="hidden" name="volverA" value=`/usuarios/${usuario.id}`)
-                button(type="submit") Seguir
+        .profile-stats
+            .stat
+                strong.stat-number= cantidadSeguidores
+                span.stat-label Seguidores
+            .stat
+                strong.stat-number= cantidadSeguidos
+                span.stat-label Seguidos
 
-    hr
+        if usuarioLogueado && usuarioLogueado.id != usuario.id
+            if yaSigo
+                form(action=`/usuarios/${usuario.id}/dejar-de-seguir` method="POST")
+                    input(type="hidden" name="volverA" value=`/usuarios/${usuario.id}`)
+                    button.btn.btn-outline(type="submit") Dejar de seguir
+            else
+                form(action=`/usuarios/${usuario.id}/seguir` method="POST")
+                    input(type="hidden" name="volverA" value=`/usuarios/${usuario.id}`)
+                    button.btn.btn-primary(type="submit") Seguir
 
-    h2 Publicaciones
+    h2.section-title Publicaciones
 
     if publicaciones && publicaciones.length > 0
-        each publicacion in publicaciones
-            h3= publicacion.titulo
+        .post-grid
+            each publicacion in publicaciones
+                .card.post-preview
+                    h3= publicacion.titulo
 
-            p= publicacion.descripcion
+                    p= publicacion.descripcion
 
-            a(href=`/publicaciones/${publicacion.id}`)
-                button Ver detalle
-
-            hr
+                    a(href=`/publicaciones/${publicacion.id}`)
+                        button.btn.btn-secondary.btn-sm Ver detalle
     else
-        p Este usuario todavía no tiene publicaciones.
+        p.empty-state Este usuario todavía no tiene publicaciones.

@@ -6,13 +6,16 @@ export async function saveComentario(comentario) {
     const consulta = `
         INSERT INTO comentarios (texto, usuarioid, imagenid)
         VALUES ($1, $2, $3)
+        RETURNING id
     `;
 
-    await pool.query(consulta, [
+    const resultado = await pool.query(consulta, [
         comentario.texto,
         comentario.usuarioid,
         comentario.imagenid
     ]);
+
+    return resultado.rows[0];
 }
 
 

@@ -2,26 +2,23 @@ extends ../layout
 
 block contenido
 
-    h1 Colecciones de #{usuarioLogueado.nombre}
+    h1.page-title Colecciones de #{usuarioLogueado.nombre}
 
     a(href="/colecciones/crear")
-        button Nueva colección
-
-    hr
+        button.btn.btn-primary Nueva colección
 
     if colecciones && colecciones.length > 0
 
-        each coleccion in colecciones
+        .post-grid
+            each coleccion in colecciones
 
-            .bloque2
+                .card.collection-item
 
-                h3= coleccion.nombre
+                    h3= coleccion.nombre
 
-                a(href=`/colecciones/${coleccion.id}`)
-                    button Ver colección
-
-            hr
+                    a(href=`/colecciones/${coleccion.id}`)
+                        button.btn.btn-secondary.btn-sm Ver colección
 
     else
 
-        p No tenés colecciones todavía.
+        p.empty-state No tenés colecciones todavía.

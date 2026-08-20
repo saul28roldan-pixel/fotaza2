@@ -1,66 +1,74 @@
-
 html
     head
-     link(rel="stylesheet" href="/css/estilos.css")
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        title Fotazza · Registro
+        link(rel="stylesheet" href="/css/estilos.css")
     body
 
-     .card
+     .auth-page
 
-        .card-header
+        .card.auth-card
 
-            h1 Registro
+            .card-header
 
-            p Creá tu cuenta en Fotaza y empezá a compartir fotografías.
+                h1 Registro
+
+                p Creá tu cuenta en Fotazza y empezá a compartir fotografías.
 
 
-        form(
-            action="/registro"
-            method="POST"
-        )
-
-            label(for="nombre")
-                | Nombre
-
-            input(
-                type="text"
-                id="nombre"
-                name="nombre"
-                required
+            form.auth-form(
+                action="/registro"
+                method="POST"
             )
 
+                .field
+                    label(for="nombre")
+                        | Nombre
 
-            label(for="apellido")
-                | Apellido
+                    input(
+                        type="text"
+                        id="nombre"
+                        name="nombre"
+                        required
+                    )
 
-            input(
-                type="text"
-                id="apellido"
-                name="apellido"
-                required
-            )
+                .field
+                    label(for="apellido")
+                        | Apellido
 
+                    input(
+                        type="text"
+                        id="apellido"
+                        name="apellido"
+                        required
+                    )
 
-            label(for="email")
-                | Email
+                .field
+                    label(for="email")
+                        | Email
 
-            input(
-                type="email"
-                id="email"
-                name="email"
-                required
-            )
+                    input(
+                        type="email"
+                        id="email"
+                        name="email"
+                        required
+                    )
 
+                .field
+                    label(for="contrasena")
+                        | Contraseña
 
-            label(for="contrasena")
-                | Contraseña
+                    input(
+                        type="password"
+                        id="contrasena"
+                        name="contrasena"
+                        required
+                    )
 
-            input(
-                type="password"
-                id="contrasena"
-                name="contrasena"
-                required
-            )
+                button.btn.btn-primary.btn-block(type="submit")
+                    | Registrarse
 
-
-            button(type="submit")
-                | Registrarse
+            p.auth-switch
+                | ¿Ya tenés cuenta?
+                a(href="/login") Iniciá sesión

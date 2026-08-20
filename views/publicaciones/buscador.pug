@@ -10,11 +10,11 @@ block contenido
 
             p Buscá publicaciones por título, autor o etiqueta.
 
-        form(action="/buscador" method="GET" class="form-publicacion")
+        form.form-publicacion(action="/buscador" method="GET")
 
             .form-grid
 
-                div
+                .field
 
                     label(for="titulo") Título
 
@@ -24,7 +24,7 @@ block contenido
                         name="titulo"
                     )
 
-                div
+                .field
 
                     label(for="autor") Autor
 
@@ -34,7 +34,7 @@ block contenido
                         name="autor"
                     )
 
-            div
+            .field
 
                 label(for="etiqueta") Etiqueta
 
@@ -49,40 +49,41 @@ block contenido
 
                         option(value=etiqueta.nombre)= etiqueta.nombre
 
-            button(type="submit")
+            button.btn.btn-primary(type="submit")
                 | Buscar
 
     if publicaciones && publicaciones.length > 0
 
-        h2 Resultados
+        h2.section-title Resultados
 
-        each publicacion in publicaciones
+        .post-grid
+            each publicacion in publicaciones
 
-            .card
+                .card
 
-                .card-header
+                    .card-header
 
-                    h2= publicacion.titulo
+                        h2= publicacion.titulo
 
-                    if publicacion.descripcion
-                        p= publicacion.descripcion
+                        if publicacion.descripcion
+                            p= publicacion.descripcion
 
-                    p
-                        strong Autor:
-                        |  #{publicacion.nombre} #{publicacion.apellido}
+                        p.post-author
+                            strong Autor:
+                            |  #{publicacion.nombre} #{publicacion.apellido}
 
-                .acciones
+                    .acciones
 
-                    a(href=`/publicaciones/${publicacion.id}`)
-                        button(type="button")
-                            | Ver publicación
+                        a(href=`/publicaciones/${publicacion.id}`)
+                            button.btn.btn-secondary.btn-sm(type="button")
+                                | Ver publicación
 
-                    a(href=`/usuarios/${publicacion.usuarioid}`)
-                        button(type="button")
-                            | Ver perfil
+                        a(href=`/usuarios/${publicacion.usuarioid}`)
+                            button.btn.btn-outline.btn-sm(type="button")
+                                | Ver perfil
 
     else if publicaciones
 
         .card
 
-            p No se encontraron publicaciones con esos criterios.
+            p.empty-state No se encontraron publicaciones con esos criterios.

@@ -1,17 +1,15 @@
 extends ../layout
 
 block contenido
-    h1 #{coleccion.nombre}
+    h1.page-title #{coleccion.nombre}
 
-    hr
-
-    h2 Publicaciones de esta colección
+    h2.section-title Publicaciones de esta colección
 
     if publicaciones && publicaciones.length > 0
-        ul
+        ul.post-list
             each pub in publicaciones
-                li
+                li.post-list-item
                     a(href="/publicaciones/" + pub.id)
                         | #{pub.titulo}
     else
-        p Esta colección no tiene publicaciones todavía.
+        p.empty-state Esta colección no tiene publicaciones todavía.

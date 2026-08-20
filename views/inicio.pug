@@ -1,24 +1,28 @@
-
 html
     head
-     link(rel="stylesheet" href="/css/estilos.css")
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1")
+        title Fotazza
+        link(rel="stylesheet" href="/css/estilos.css")
     body
-       .inicio-wrapper
+        .inicio-wrapper
 
-        h1 Fotaza
+            span.eyebrow Comunidad de fotografía
 
-        p Comunidad para compartir fotografías, descubrir usuarios y mostrar tus mejores imágenes.
+            h1.hero-title Fotazza
 
-        .inicio-botones
+            p.hero-subtitle Comunidad para compartir fotografías, descubrir usuarios y mostrar tus mejores imágenes.
 
-            a(href="/login")
-                button(type="button")
-                    | Iniciar sesión
+            .inicio-botones
 
-            a(href="/registro")
-                button(type="button")
-                    | Registrarse
+                a(href="/login")
+                    button.btn.btn-primary.btn-lg(type="button")
+                        | Iniciar sesión
 
-            a(href="/explorar")
-                button(type="button")
-                    | Ver contenido público
+                a(href="/registro")
+                    button.btn.btn-outline.btn-lg(type="button")
+                        | Registrarse
+
+                a(href="/explorar")
+                    button.btn.btn-ghost.btn-lg(type="button")
+                        | Ver contenido público

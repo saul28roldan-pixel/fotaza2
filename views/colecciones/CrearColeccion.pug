@@ -1,15 +1,19 @@
 extends ../layout
 
 block contenido
-    h1 Crear nueva colección
+    .card
 
-    form(action="/colecciones/crear" method="POST")
-        label(for="nombre") Nombre de la colección
-        input(
-            type="text"
-            id="nombre"
-            name="nombre"
-            required
-        )
+        .card-header
+            h1 Crear nueva colección
 
-        button(type="submit") Crear colección
+        form(action="/colecciones/crear" method="POST")
+            .field
+                label(for="nombre") Nombre de la colección
+                input(
+                    type="text"
+                    id="nombre"
+                    name="nombre"
+                    required
+                )
+
+            button.btn.btn-primary.btn-block(type="submit") Crear colección

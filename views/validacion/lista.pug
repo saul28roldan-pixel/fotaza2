@@ -10,48 +10,44 @@ block contenido
 
             p Revisá las publicaciones reportadas por la comunidad.
 
-
         .acciones
 
             a(href="/publicaciones")
 
-                button(type="button")
+                button.btn.btn-outline.btn-sm(type="button")
                     | Volver
-
 
     if publicaciones.length > 0
 
-        each publicacion in publicaciones
+        .post-grid
+            each publicacion in publicaciones
 
-            .card
+                .card
 
-                .card-header
+                    .card-header
 
-                    h2= publicacion.titulo
+                        h2= publicacion.titulo
 
+                    .acciones
 
-                .acciones
+                        form(
+                            action=`/validacion/baja/${publicacion.id}`
+                            method="POST"
+                        )
 
-                    form(
-                        action=`/validacion/baja/${publicacion.id}`
-                        method="POST"
-                    )
+                            button.btn.btn-danger.btn-sm(type="submit")
+                                | Dar de baja
 
-                        button(type="submit")
-                            | Dar de baja
+                        form(
+                            action=`/validacion/desestimar/${publicacion.id}`
+                            method="POST"
+                        )
 
-
-                    form(
-                        action=`/validacion/desestimar/${publicacion.id}`
-                        method="POST"
-                    )
-
-                        button(type="submit")
-                            | Desestimar denuncias
-
+                            button.btn.btn-secondary.btn-sm(type="submit")
+                                | Desestimar denuncias
 
     else
 
         .card
 
-            p No hay publicaciones denunciadas.
+            p.empty-state No hay publicaciones denunciadas.

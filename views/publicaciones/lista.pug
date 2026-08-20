@@ -1,121 +1,53 @@
 extends ../layout
 
 block contenido
+  if usuarioLogueado
+    p.welcome-message
+      | Hola, #{usuarioLogueado.nombre} #{usuarioLogueado.apellido}
 
+  h1.page-title Publicaciones de la comunidad
 
-    if usuarioLogueado
-
-        p
-            | Hola, #{usuarioLogueado.nombre} #{usuarioLogueado.apellido}
-
-
-
-    h1 Publicaciones de la comunidad
-
-
-
+  .post-grid
     each publicacion in publicaciones
+      .card
+        .card-header
+          h2= publicacion.titulo
+          p.post-author
+            strong Autor:
+            |  #{publicacion.nombre} #{publicacion.apellido}
 
+        if publicacion.imagenes && publicacion.imagenes.length > 0
+          .carousel(data-publicacion=publicacion.id)
+            each imagen, index in publicacion.imagenes
+              img.carousel-img(
+                src=`/imagenes/${imagen.id}`
+                class=index === 0 ? "activa" : ""
+              )
+            if publicacion.imagenes.length > 1
+              button.carousel-prev(type="button") ❮
+              button.carousel-next(type="button") ❯
 
-        .card
+        .acciones
+          a(href=`/publicaciones/${publicacion.id}`)
+            button.btn.btn-secondary.btn-sm
+              | Ver publicación
+          a(href=`/usuarios/${publicacion.usuarioid}`)
+            button.btn.btn-outline.btn-sm
+              | Ver perfil
 
+        if usuarioLogueado && colecciones && colecciones.length > 0
+          .coleccion
+            h4 Agregar a colección
+            form.inline-form(action="/colecciones/agregar" method="POST")
+              input(type="hidden" name="publicacionid" value=publicacion.id)
+              select.select-inline(name="coleccionid")
+                each col in colecciones
+                  option(value=col.id)= col.nombre
+              button.btn.btn-primary.btn-sm(type="submit")
+                | Agregar
 
-            .card-header
-
-
-                h2= publicacion.titulo
-
-
-                p
-
-                    strong Autor:
-
-                    |  #{publicacion.nombre} #{publicacion.apellido}
-
-
-
-
-            .acciones
-
-
-                a(href=`/publicaciones/${publicacion.id}`)
-
-                    button
-                        | Ver publicación
-
-
-
-                a(href=`/usuarios/${publicacion.usuarioid}`)
-
-                    button
-                        | Ver perfil
-
-
-
-
-
-            if usuarioLogueado && colecciones && colecciones.length > 0
-
-
-                .coleccion
-
-
-                    h4 Agregar a colección
-
-
-                    form(
-                        action="/colecciones/agregar"
-                        method="POST"
-                    )
-
-
-                        input(
-                            type="hidden"
-                            name="publicacionid"
-                            value=publicacion.id
-                        )
-
-
-
-                        select(
-                            name="coleccionid"
-                        )
-
-
-                            each col in colecciones
-
-                                option(value=col.id)= col.nombre
-
-
-
-                        button(type="submit")
-
-                            | Agregar
-
-
-
-
-            hr
-
-
-
-
-
-    if etiquetas && etiquetas.length > 0
-
-
-        .etiquetas
-
-
-            h3 Etiquetas
-
-
-
-            each etiqueta in etiquetas
-
-
-                a.tag-link(
-                    href=`/publicaciones/etiqueta/${etiqueta.id}`
-                )
-
-                    = etiqueta.nombre
+  if etiquetas && etiquetas.length > 0
+    .etiquetas
+      h3 Etiquetas
+      each etiqueta in etiquetas
+        a.tag-link(href=`/publicaciones/etiqueta/${etiqueta.id}`)= etiqueta.nombre

@@ -2,26 +2,27 @@ extends ../layout
 
 block contenido
 
-    h1 Publicaciones del usuario
+    h1.page-title Publicaciones del usuario
 
     if publicaciones.length > 0
 
-        each publicacion in publicaciones
+        .post-grid
+            each publicacion in publicaciones
 
-            .card
+                .card
 
-                .card-header
+                    .card-header
 
-                    h3= publicacion.titulo
+                        h3= publicacion.titulo
 
-                    if publicacion.descripcion
-                        p= publicacion.descripcion
+                        if publicacion.descripcion
+                            p= publicacion.descripcion
 
-                .acciones
+                    .acciones
 
-                    a(href=`/publicaciones/${publicacion.id}`)
-                        button Ver detalle
+                        a(href=`/publicaciones/${publicacion.id}`)
+                            button.btn.btn-secondary.btn-sm Ver detalle
 
     else
 
-        p Este usuario no tiene publicaciones.
+        p.empty-state Este usuario no tiene publicaciones.
